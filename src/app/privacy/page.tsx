@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   return (
     <main className="mx-auto w-full max-w-3xl px-6 pb-24 pt-10">
-      <p className="label-mono text-xs uppercase tracking-widest text-muted-foreground">
+      <p className="label-mono text-xs uppercase text-muted-foreground">
         legal
       </p>
       <h1 className="mt-2 text-4xl font-bold tracking-tight">Privacy Policy</h1>

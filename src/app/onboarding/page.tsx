@@ -347,7 +347,7 @@ function OnboardingInner() {
           <div
             onClick={skipTyping}
             className="min-h-[140px] cursor-text whitespace-pre-wrap text-lg font-medium leading-relaxed"
-            title="click to skip"
+            title="Click to skip"
           >
             {revealed}
             {!typingDone && (
@@ -380,7 +380,7 @@ function OnboardingInner() {
                     // available.
                     if (e.key === "Enter" && carbonIdReady) void next();
                   }}
-                  placeholder="your-carbon-id"
+                  placeholder="Your-carbon-id"
                   className="h-14 w-full min-w-0 bg-transparent px-2 text-2xl font-medium tracking-tight outline-none placeholder:text-muted-foreground"
                 />
                 <span className="flex items-center gap-1 px-3 label-mono text-[10px]">
@@ -397,7 +397,7 @@ function OnboardingInner() {
                           </>
                         )
                         : (avail.reason || "taken")
-                      : "checking…"
+                      : "Checking…"
                     : carbonId
                       ? "3-32 chars: a-z 0-9 _ . -"
                       : ""}
@@ -422,7 +422,7 @@ function OnboardingInner() {
                   // eslint-disable-next-line @next/next/no-img-element -- local object URL
                   <img
                     src={photoPreview}
-                    alt="your photo"
+                    alt="Your photo"
                     className="sdr-media h-32 w-32 border object-cover"
                   />
                 ) : (
@@ -439,8 +439,8 @@ function OnboardingInner() {
                   type="button"
                   onClick={() => photoInputRef.current?.click()}
                   className="absolute -bottom-2 -right-2 inline-flex h-9 w-9 items-center justify-center border bg-foreground text-background transition-opacity hover:opacity-90"
-                  title="upload a photo"
-                  aria-label="upload a photo"
+                  title="Upload a photo"
+                  aria-label="Upload a photo"
                 >
                   <UploadSimple className="h-4 w-4" />
                 </button>
@@ -468,7 +468,7 @@ function OnboardingInner() {
                     value={bio}
                     onChange={(e) => setBio(e.target.value)}
                     maxLength={160}
-                    placeholder="a line about you (optional)"
+                    placeholder="A line about you (optional)"
                     className="w-full border border-input bg-transparent px-3 py-2 text-sm outline-none transition-colors focus:border-ring"
                   />
                 </div>
@@ -490,7 +490,7 @@ function OnboardingInner() {
                 className="h-14 w-full text-base"
               >
                 {finalizing ? (
-                  "setting up your account…"
+                  "Setting up your account…"
                 ) : (
                   <>
                     {screen.cta ?? "Continue"}

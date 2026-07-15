@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowLeft, CircleNotch, Envelope, Phone, Warning } from "@phosphor-icons/react/dist/ssr";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 
 import { api, ApiError } from "@/lib/api";
 import { authStore } from "@/lib/auth";
@@ -161,7 +161,7 @@ function LoginPageInner() {
         setSentTo(r.sent_to ?? sentTo);
       }
       resend.send();
-      toast.success("code resent");
+      toast.success("Code resent");
     });
 
   const verify = (value = code) => {
@@ -185,7 +185,7 @@ function LoginPageInner() {
           authStore.setCarbon(me);
           toast.success(`welcome back, @${me.username}`);
         } catch {
-          toast.success("welcome back");
+          toast.success("Welcome back");
         }
         // Return an invitee to the invite (or other pending target) instead of
         // dumping them on /chat.
@@ -227,7 +227,7 @@ function LoginPageInner() {
           className="inline-flex items-center gap-1 text-xs text-muted-foreground transition-colors hover:text-foreground"
         >
           <ArrowLeft className="h-3 w-3" />{" "}
-          {phase === "choose" ? "use a different account" : "start over"}
+          {phase === "choose" ? "Use a different account" : "Start over"}
         </button>
       )}
       {noticeExisting && phase === "identify" && (
@@ -240,7 +240,7 @@ function LoginPageInner() {
         </div>
       )}
       <header className="space-y-1.5">
-        <h1 className="text-2xl font-semibold tracking-tight">welcome back</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">Welcome back</h1>
         <p className="text-sm text-muted-foreground">
           {phase === "identify" &&
             (mode === "text"
@@ -255,11 +255,11 @@ function LoginPageInner() {
       {phase === "identify" && mode === "text" && (
         <section className="space-y-4">
           <div className="space-y-4">
-            <Label htmlFor="identifier">username / email</Label>
+            <Label htmlFor="identifier">Username / email</Label>
             <Input
               id="identifier"
               autoFocus
-              placeholder="ada · ada@example.com"
+              placeholder="Ada · ada@example.com"
               value={identifier}
               onChange={(e) => setIdentifier(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && identifier.trim() && start()}
@@ -287,7 +287,7 @@ function LoginPageInner() {
       {phase === "identify" && mode === "phone" && (
         <section className="space-y-4">
           <div className="space-y-4">
-            <Label htmlFor="phone">phone number</Label>
+            <Label htmlFor="phone">Phone number</Label>
             <div className="flex gap-2">
               <CountryCodeSelect value={country.iso2} onChange={setCountry} />
               <Input
@@ -354,7 +354,7 @@ function LoginPageInner() {
       {phase === "code" && (
         <section className="space-y-4">
           <div className="space-y-4">
-            <Label>verification code</Label>
+            <Label>Verification code</Label>
             <OtpInput
               value={code}
               onChange={(v) => {

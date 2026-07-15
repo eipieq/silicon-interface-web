@@ -51,10 +51,10 @@ export function CommentPrompt({
       style={{ width: COMMENT_PROMPT_WIDTH }}
     >
       <div className="mb-1.5 flex items-center justify-between">
-        <span className="label-mono text-[11px] uppercase tracking-wide text-foreground">
+        <span className="label-mono text-[11px] uppercase text-foreground">
           comment · {title}
         </span>
-        <span className="text-[11px] text-foreground">required</span>
+        <span className="text-[11px] text-foreground">Required</span>
       </div>
       <textarea
         ref={ref}
@@ -69,15 +69,15 @@ export function CommentPrompt({
           // closing the whole studio).
         }}
         rows={2}
-        aria-label="annotation comment"
-        placeholder="what should change here?"
+        aria-label="Annotation comment"
+        placeholder="What should change here?"
         className="w-full resize-none border bg-card px-2 py-1.5 text-sm outline-none focus:border-foreground"
       />
       <div className="mt-2 flex items-center justify-end gap-2">
-        <Button size="sm" variant="ghost" onClick={onCancel} aria-label="cancel comment">
+        <Button size="sm" variant="ghost" onClick={onCancel} aria-label="Cancel comment">
           cancel
         </Button>
-        <Button size="sm" onClick={submit} disabled={!trimmed} aria-label="add annotation">
+        <Button size="sm" onClick={submit} disabled={!trimmed} aria-label="Add annotation">
           add annotation
         </Button>
       </div>

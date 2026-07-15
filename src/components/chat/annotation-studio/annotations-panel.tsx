@@ -30,9 +30,9 @@ export function AnnotationsPanel({ annotations, isPdf, selectedId, onSelect, onE
   }, [selectedId]);
 
   return (
-    <aside className="flex w-72 shrink-0 flex-col border-l bg-background" aria-label="annotations list">
+    <aside className="flex w-72 shrink-0 flex-col border-l bg-background" aria-label="Annotations list">
       <div className="shrink-0 border-b px-3 py-2">
-        <span className="label-mono text-[11px] uppercase tracking-wide text-foreground">
+        <span className="label-mono text-[11px] uppercase text-foreground">
           annotations · {annotations.length}
         </span>
       </div>

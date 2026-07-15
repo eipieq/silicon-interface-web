@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { CircleNotch } from "@phosphor-icons/react/dist/ssr";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 
 import { api, ApiError } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
@@ -123,7 +123,7 @@ export function NewDirectDialog({ open, onOpenChange, onCreated }: Props) {
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>new conversation</DialogTitle>
+          <DialogTitle>New conversation</DialogTitle>
           <DialogDescription>
             Pick someone from your teams, or reach a person by username, email, or phone.
           </DialogDescription>
@@ -131,7 +131,7 @@ export function NewDirectDialog({ open, onOpenChange, onCreated }: Props) {
         <div className="space-y-3">
           <Input
             autoFocus
-            placeholder="search people…"
+            placeholder="Search people…"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />

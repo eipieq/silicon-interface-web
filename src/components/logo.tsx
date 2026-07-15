@@ -29,7 +29,7 @@ export function Logo({ size = 28, withWordmark = false, className }: LogoProps) 
         priority
       />
       {withWordmark && (
-        <span className="font-mono text-sm font-semibold tracking-tight">Silicon Interface</span>
+        <span className="truncate text-sm font-semibold tracking-tight">Silicon Interface</span>
       )}
       <span className="sr-only">Silicon Interface</span>
     </span>

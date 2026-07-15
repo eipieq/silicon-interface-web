@@ -137,7 +137,7 @@ export function TimezoneSelect({ value, onChange }: Props) {
             value={q}
             onChange={(e) => setQ(e.target.value)}
             onKeyDown={onSearchKeyDown}
-            placeholder="search by city, country, or GMT offset"
+            placeholder="Search by city, country, or GMT offset"
             className="h-10 w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground"
             // QA a11y: the input drives the listbox below (combobox pattern).
             role="combobox"
@@ -153,7 +153,7 @@ export function TimezoneSelect({ value, onChange }: Props) {
           ref={listRef}
           id={listId}
           role="listbox"
-          aria-label="timezones"
+          aria-label="Timezones"
           className="max-h-72 overflow-auto py-1"
         >
           {filtered.length === 0 && (

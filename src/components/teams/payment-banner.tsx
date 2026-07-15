@@ -258,7 +258,7 @@ export function PaymentBanner() {
             <div className="flex items-center gap-0.5">
               <button
                 type="button"
-                aria-label="previous notification"
+                aria-label="Previous notification"
                 onClick={() => setIndex((n) => (n - 1 + rows.length) % rows.length)}
                 className="grid h-7 w-6 place-items-center opacity-70 transition-opacity hover:opacity-100"
               >
@@ -269,7 +269,7 @@ export function PaymentBanner() {
               </span>
               <button
                 type="button"
-                aria-label="next notification"
+                aria-label="Next notification"
                 onClick={() => setIndex((n) => (n + 1) % rows.length)}
                 className="grid h-7 w-6 place-items-center opacity-70 transition-opacity hover:opacity-100"
               >

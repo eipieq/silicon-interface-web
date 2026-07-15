@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { PaperPlaneRight, Trash } from "@phosphor-icons/react/dist/ssr";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 
 import {
   useVoiceRecordingSession,
@@ -77,7 +77,7 @@ export function VoiceRecorder() {
         variant="ghost"
         onClick={() => void handleCancel()}
         disabled={!canCancel}
-        aria-label="discard recording"
+        aria-label="Discard recording"
         className="text-destructive hover:bg-destructive/10"
       >
         <Trash />
@@ -101,7 +101,7 @@ export function VoiceRecorder() {
         size="icon"
         onClick={() => void handleSend()}
         disabled={!canSend}
-        aria-label="send recording"
+        aria-label="Send recording"
       >
         <PaperPlaneRight />
       </Button>

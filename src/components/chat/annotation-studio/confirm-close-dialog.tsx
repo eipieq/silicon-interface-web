@@ -27,7 +27,7 @@ export function ConfirmCloseDialog({ count, onKeepEditing, onDiscard }: Props) {
       className="absolute inset-0 z-20 flex items-center justify-center bg-background/70 p-4"
       role="alertdialog"
       aria-modal="true"
-      aria-label="unattached annotations"
+      aria-label="Unattached annotations"
     >
       <div className="w-[min(92%,420px)] border bg-background p-4 shadow-lg">
         <div className="flex items-start gap-3">
@@ -43,10 +43,10 @@ export function ConfirmCloseDialog({ count, onKeepEditing, onDiscard }: Props) {
           </div>
         </div>
         <div className="mt-4 flex items-center justify-end gap-2">
-          <Button size="sm" variant="outline" onClick={onDiscard} aria-label="discard annotations">
+          <Button size="sm" variant="outline" onClick={onDiscard} aria-label="Discard annotations">
             discard
           </Button>
-          <Button size="sm" onClick={onKeepEditing} aria-label="keep editing annotations">
+          <Button size="sm" onClick={onKeepEditing} aria-label="Keep editing annotations">
             keep editing
           </Button>
         </div>

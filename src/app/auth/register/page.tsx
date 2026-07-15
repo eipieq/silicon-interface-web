@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowLeft, Check, Warning } from "@phosphor-icons/react/dist/ssr";
 import { Spinner } from "@/components/ui/spinner";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 
 import { api } from "@/lib/api";
 import { authStore } from "@/lib/auth";
@@ -153,7 +153,7 @@ function RegisterPageInner() {
         setEmailVerified(true);
         setEmailDialog(false);
         setStep("phone");
-        toast.success("email verified");
+        toast.success("Email verified");
       }
     });
 
@@ -161,7 +161,7 @@ function RegisterPageInner() {
     wrap(async () => {
       await api.registerEmailStart(email.trim(), flowId || undefined);
       emailResend.send();
-      toast.success("code resent");
+      toast.success("Code resent");
     });
 
   // ---- phone ----
@@ -184,7 +184,7 @@ function RegisterPageInner() {
       if (r.verified) {
         setPhoneVerified(true);
         setPhoneDialog(false);
-        toast.success("phone verified");
+        toast.success("Phone verified");
         // #1 — Both factors are done; hand off to the personalized onboarding
         // flow which handles Carbon-ID picking, name+bio, glyph generation,
         // and the final registerUsername call. P0-6: use safeSession so a
@@ -202,7 +202,7 @@ function RegisterPageInner() {
     wrap(async () => {
       await api.registerPhoneStart(phoneE164, flowId || undefined);
       phoneResend.send();
-      toast.success("code resent");
+      toast.success("Code resent");
     });
 
   if (authed) {
@@ -212,17 +212,17 @@ function RegisterPageInner() {
           <Check className="h-6 w-6" />
         </div>
         <header className="space-y-1.5">
-          <h1 className="text-2xl font-semibold tracking-tight">you&apos;re already set up</h1>
+          <h1 className="text-2xl font-semibold tracking-tight">You&apos;re already set up</h1>
           <p className="text-sm text-muted-foreground">
             You seem to have already created an account. Log in to continue.
           </p>
         </header>
         <div className="space-y-4">
           <Button asChild className="w-full">
-            <Link href="/auth/login">log in to continue</Link>
+            <Link href="/auth/login">Log in to continue</Link>
           </Button>
           <Button asChild variant="ghost" className="w-full">
-            <Link href="/chat">continue to your chats</Link>
+            <Link href="/chat">Continue to your chats</Link>
           </Button>
         </div>
       </div>
@@ -250,7 +250,7 @@ function RegisterPageInner() {
         </div>
       )}
       <header className="space-y-1.5">
-        <h1 className="text-2xl font-semibold tracking-tight">create your account</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">Create your account</h1>
         <p className="text-sm text-muted-foreground">
           We verify your email and phone, then you pick a Carbon ID.
         </p>
@@ -261,7 +261,7 @@ function RegisterPageInner() {
       {step === "email" && (
         <section className="space-y-4">
           <div className="space-y-4">
-            <Label htmlFor="email">email address</Label>
+            <Label htmlFor="email">Email address</Label>
             <Input
               id="email"
               type="email"
@@ -282,7 +282,7 @@ function RegisterPageInner() {
       {step === "phone" && (
         <section className="space-y-4">
           <div className="space-y-4">
-            <Label htmlFor="phone">phone number</Label>
+            <Label htmlFor="phone">Phone number</Label>
             <div className="flex gap-2">
               <CountryCodeSelect value={country.iso2} onChange={setCountry} />
               <Input

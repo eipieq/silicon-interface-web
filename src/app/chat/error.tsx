@@ -37,7 +37,7 @@ export default function ChatError({
       className="grid h-full min-h-0 w-full flex-1 place-items-center bg-background px-6 text-center"
     >
       <div className="space-y-4">
-        <p className="font-mono text-sm text-muted-foreground">chat could not reopen cleanly</p>
+        <p className="font-mono text-sm text-muted-foreground">Chat could not reopen cleanly</p>
         {details ? (
           <p className="mx-auto max-w-lg break-words font-mono text-[11px] text-muted-foreground/70">
             {details}
@@ -45,14 +45,14 @@ export default function ChatError({
         ) : null}
         <button
           type="button"
-          className="border px-3 py-2 text-sm hover:bg-accent"
+          className="rounded-md border px-3 py-2 text-sm hover:bg-accent"
           onClick={() => window.location.reload()}
         >
           Reload chat
         </button>
         <button
           type="button"
-          className="ml-2 border px-3 py-2 text-sm hover:bg-accent"
+          className="ml-2 rounded-md border px-3 py-2 text-sm hover:bg-accent"
           onClick={() => window.location.replace("/chat")}
         >
           Back to chats

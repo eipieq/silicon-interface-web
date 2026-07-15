@@ -83,9 +83,9 @@ export function NotificationCenter({ ownerId }: { ownerId: string }) {
       <PopoverTrigger asChild>
         <button
           type="button"
-          className="relative grid h-9 w-9 place-items-center border text-foreground transition-colors hover:bg-accent"
+          className="relative grid h-9 w-9 place-items-center rounded-full border text-foreground transition-colors hover:bg-accent"
           aria-label={unread > 0 ? `${unread} unread notifications` : "notifications"}
-          title="notifications"
+          title="Notifications"
         >
           <Bell className="h-4 w-4" />
           {unread > 0 ? (
@@ -110,7 +110,7 @@ export function NotificationCenter({ ownerId }: { ownerId: string }) {
             type="button"
             className="grid h-8 w-8 place-items-center text-muted-foreground transition-colors hover:text-foreground"
             onClick={() => setOpen(false)}
-            aria-label="close notifications"
+            aria-label="Close notifications"
           >
             <X className="h-4 w-4" />
           </button>
@@ -165,7 +165,7 @@ export function NotificationCenter({ ownerId }: { ownerId: string }) {
                     {/* Unread dot — rightmost, vertically centered. */}
                     {isUnread ? (
                       <span
-                        aria-label="unread"
+                        aria-label="Unread"
                         className="pointer-events-none absolute right-3 top-1/2 h-2 w-2 -translate-y-1/2 rounded-full bg-primary"
                       />
                     ) : null}

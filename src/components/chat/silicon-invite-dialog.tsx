@@ -3,7 +3,7 @@
 import * as React from "react";
 import { Copy, CircleNotch, DownloadSimple } from "@phosphor-icons/react/dist/ssr";
 import { QRCodeCanvas } from "qrcode.react";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 
 import { api, ApiError } from "@/lib/api";
 import type { Invite } from "@/lib/types";
@@ -17,8 +17,8 @@ import {
 } from "@/components/ui/dialog";
 
 // Brand tokens — literals so the downloaded PNG matches the in-app card.
-const BG = "#ede8e0";
-const INK = "#1a1a1a";
+const BG = "#faf9f2";
+const INK = "#1e1e1c";
 const BORDER = "#d4cfc7";
 const MUTED = "#666666";
 
@@ -85,12 +85,12 @@ export function SiliconInviteDialog({
   const download = async () => {
     const qr = qrRef.current;
     if (!qr || !invite) {
-      toast.error("share card not ready yet - try again in a moment");
+      toast.error("Share card not ready yet - try again in a moment");
       return;
     }
     try {
       await buildInviteCard({ qr, siliconId, siliconName, link, code: invite.code });
-      toast.success("share card downloaded");
+      toast.success("Share card downloaded");
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "download failed");
     }
@@ -146,16 +146,16 @@ export function SiliconInviteDialog({
                 className="shrink-0"
                 onClick={() => {
                   navigator.clipboard.writeText(link);
-                  toast.success("invite link copied");
+                  toast.success("Invite link copied");
                 }}
-                aria-label="copy invite link"
+                aria-label="Copy invite link"
               >
                 <Copy />
               </Button>
             </div>
             <div className="flex w-full items-center justify-between border bg-background px-3 py-2">
-              <span className="label-mono text-[10px] text-muted-foreground">code</span>
-              <span className="font-mono text-xl font-semibold tracking-wider">{invite.code}</span>
+              <span className="label-mono text-[10px] text-muted-foreground">Code</span>
+              <span className="font-mono text-xl font-bold tracking-normal">{invite.code}</span>
             </div>
 
             <Button onClick={download} className="mt-1 w-full">
@@ -253,12 +253,12 @@ async function buildInviteCard({ qr, siliconId, siliconName, link, code }: Build
   const maxW = W - FRAME_INSET * 2 - 48;
   ctx.textAlign = "center";
   ctx.fillStyle = MUTED;
-  ctx.font = '500 20px "TikTok Sans", -apple-system, "Segoe UI", sans-serif';
+  ctx.font = '500 20px Geist, -apple-system, "Segoe UI", sans-serif';
   ctx.fillText("scan to join", W / 2, dividerY + 48);
 
   let cursorY = dividerY + 96;
   ctx.fillStyle = INK;
-  ctx.font = '600 34px "TikTok Sans", -apple-system, "Segoe UI", sans-serif';
+  ctx.font = '600 34px Geist, -apple-system, "Segoe UI", sans-serif';
   ctx.fillText(truncateEnd(`@${siliconName}`, ctx, maxW), W / 2, cursorY);
   cursorY += 46;
 
@@ -300,7 +300,7 @@ function truncateEnd(s: string, ctx: CanvasRenderingContext2D, maxW: number): st
   let lo = 0;
   let hi = s.length;
   while (hi - lo > 1) {
-    const mid = (lo + hi) >> 1;
+    const mid = (lo + hi) > 1;
     if (ctx.measureText(`${s.slice(0, mid)}…`).width <= maxW) lo = mid;
     else hi = mid;
   }
@@ -312,7 +312,7 @@ function truncateMid(s: string, ctx: CanvasRenderingContext2D, maxW: number): st
   let lo = 0;
   let hi = s.length;
   while (hi - lo > 2) {
-    const mid = (lo + hi) >> 1;
+    const mid = (lo + hi) > 1;
     if (ctx.measureText(`${s.slice(0, mid)}…${s.slice(s.length - mid)}`).width <= maxW) lo = mid;
     else hi = mid;
   }

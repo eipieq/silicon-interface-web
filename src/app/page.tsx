@@ -24,7 +24,7 @@ export default function HomePage() {
   return (
     <main className="stagger-fade-in bg-dots flex h-screen flex-col items-center justify-center overflow-hidden px-6 text-center">
       <Logo size={56} />
-      <h1 className="mt-6 font-mono text-3xl font-semibold tracking-tight">Silicon Interface</h1>
+      <h1 className="mt-6 text-3xl font-bold tracking-tight">Silicon Interface</h1>
       <p className="mt-2 max-w-sm text-sm text-muted-foreground">
         Where Carbons and Silicons talk - in one thread.
       </p>

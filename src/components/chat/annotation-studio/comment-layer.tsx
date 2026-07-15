@@ -126,7 +126,7 @@ export function CommentLayer({
         "pointer-events-none absolute inset-0 overflow-hidden",
         muted && "opacity-40",
       )}
-      aria-label="annotation comments"
+      aria-label="Annotation comments"
     >
       {placed.map(({ a, left, top, w }) => {
         const selected = a.id === selectedId;

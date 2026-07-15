@@ -131,9 +131,9 @@ export function CronList({
   return (
     <div className="flex flex-col gap-2">
       {loading ? (
-        <div className="text-sm text-muted-foreground">loading crons…</div>
+        <div className="text-sm text-muted-foreground">Loading crons…</div>
       ) : crons.length === 0 ? (
-        <div className="border bg-muted/40 p-4 text-sm text-muted-foreground">
+        <div className="border bg-muted/40 p-4 text-sm text-muted-foreground rounded-lg">
           no crons yet.
         </div>
       ) : (
@@ -141,7 +141,7 @@ export function CronList({
           const next = formatNext(c.next_run);
           const repeat = cronRepeatLabel(c.trigger);
           return (
-            <div key={c.cron_id} className="flex items-start gap-3 border p-3">
+            <div key={c.cron_id} className="flex items-start gap-3 rounded-lg border p-3">
               <Clock className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
               <div className="min-w-0 flex-1">
                 <p className="break-words text-sm">{c.task}</p>

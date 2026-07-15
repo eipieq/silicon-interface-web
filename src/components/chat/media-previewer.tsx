@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 import {
   CircleNotch,
   Code,
@@ -191,7 +191,7 @@ export function MediaPreviewer({
                   });
                   onOpenChange(false);
                 }}
-                aria-label="annotate"
+                aria-label="Annotate"
               >
                 <PencilSimple /> annotate
               </Button>
@@ -200,7 +200,7 @@ export function MediaPreviewer({
               size="sm"
               variant="outline"
               onClick={() => downloadAsset(url, filename, { mediaId: sourceMediaId })}
-              aria-label="download"
+              aria-label="Download"
             >
               <DownloadSimple /> download
             </Button>
@@ -308,7 +308,7 @@ function SourceModeToggle({
   onModeChange: (mode: SourceViewMode) => void;
 }) {
   return (
-    <div className="inline-flex h-8 shrink-0 border bg-background" role="group" aria-label="source view">
+    <div className="inline-flex h-8 shrink-0 border bg-background" role="group" aria-label="Source view">
       <button
         type="button"
         aria-pressed={mode === "preview"}
@@ -434,7 +434,7 @@ export async function downloadAsset(
     triggerDownload(tmp, filename || guessFilenameFromUrl(url));
     setTimeout(() => URL.revokeObjectURL(tmp), 1500);
   } catch {
-    toast.error("couldn't download attachment");
+    toast.error("Couldn't download attachment");
   }
 }
 

@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 
 import { disablePush, enablePush, isPushEnabled, pushSupported } from "@/lib/push";
 import { cn } from "@/lib/utils";
@@ -95,9 +95,9 @@ export function PreferencesSection() {
         const result = await enablePush();
         if (result === "enabled") {
           setPush(true);
-          toast.success("push notifications on");
+          toast.success("Push notifications on");
         } else if (result === "denied") {
-          toast.error("notifications are blocked for this site - allow them in the browser");
+          toast.error("Notifications are blocked for this site - allow them in the browser");
         } else if (result === "unconfigured") {
           toast.error("push isn't configured on this server yet");
         } else {
@@ -106,7 +106,7 @@ export function PreferencesSection() {
       } else {
         await disablePush();
         setPush(false);
-        toast.success("push notifications off");
+        toast.success("Push notifications off");
       }
     } catch {
       toast.error("couldn't update push subscription");

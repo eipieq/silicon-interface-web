@@ -95,7 +95,7 @@ export function CountryCodeSelect({ value, onChange, disabled }: Props) {
                 }
               }
             }}
-            placeholder="search country or code"
+            placeholder="Search country or code"
             className="h-10 w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground"
           />
         </div>
@@ -106,7 +106,7 @@ export function CountryCodeSelect({ value, onChange, disabled }: Props) {
           className="max-h-64 overflow-auto py-1"
         >
           {filtered.length === 0 && (
-            <li className="px-3 py-6 text-center text-xs text-muted-foreground">no matches</li>
+            <li className="px-3 py-6 text-center text-xs text-muted-foreground">No matches</li>
           )}
           {filtered.map((c, idx) => (
             <li key={c.iso2} role="presentation">

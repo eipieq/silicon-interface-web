@@ -141,8 +141,8 @@ export function RoomList({
     : rooms.length === 0;
   if (!loading && topLevelEmpty) {
     return (
-      <div className={cn("flex min-h-0 flex-1 flex-col bg-background", className)}>
-        <div className="flex flex-1 flex-col items-center justify-center gap-4 px-6 pb-28 text-center">
+      <div className={cn("flex min-h-0 flex-1 flex-col bg-sidebar", className)}>
+        <div className="flex flex-1 flex-col items-center justify-center gap-4 px-6 pb-6 text-center">
           <p className="text-sm text-muted-foreground">No conversations yet.</p>
           <Button onClick={onNew}>Start a new chat</Button>
         </div>
@@ -164,7 +164,7 @@ export function RoomList({
   };
 
   return (
-    <div className={cn("flex min-h-0 flex-1 flex-col bg-background", className)}>
+    <div className={cn("flex min-h-0 flex-1 flex-col bg-sidebar", className)}>
       <ScrollArea className="flex-1">
         {grouped ? (
           openSection ? (
@@ -481,7 +481,7 @@ function RoomRow({
         className={cn(
           "grid w-full grid-cols-[36px_minmax(0,1fr)] items-center gap-3 py-3 pl-6 pr-4 text-left transition-colors",
           selectedId === r.room_id
-            ? "bg-secondary"
+            ? "bg-nav-active"
             : isHover
               ? "bg-accent"
               : "hover:bg-secondary/60",
@@ -505,7 +505,7 @@ function RoomRow({
               {r.observed && (
                 <Eye
                   className="h-3.5 w-3.5 shrink-0 text-muted-foreground"
-                  aria-label="observing (read-only)"
+                  aria-label="Observing (read-only)"
                 />
               )}
               {peer ? (
@@ -564,7 +564,7 @@ function RoomRow({
                 </span>
               ) : draft ? (
                 <span className="italic">
-                  <span className="text-foreground/70">draft:</span> {draft}
+                  <span className="text-foreground/70">Draft:</span> {draft}
                 </span>
               ) : (
                 <LastEventPreview room={r} fallback={preview} />
@@ -584,23 +584,23 @@ function RoomRow({
                 <WarningCircle
                   weight="bold"
                   className="h-4 w-4 shrink-0 text-destructive"
-                  aria-label="failed to send"
+                  aria-label="Failed to send"
                 />
               ) : (
-                <Clock className="h-4 w-4 shrink-0 text-muted-foreground" aria-label="sending" />
+                <Clock className="h-4 w-4 shrink-0 text-muted-foreground" aria-label="Sending" />
               )
             ) : mineLast ? (
               r.last_event?.read ? (
                 <Checks
                   weight="bold"
                   className="h-4 w-4 shrink-0 text-foreground"
-                  aria-label="read"
+                  aria-label="Read"
                 />
               ) : (
                 <Check
                   weight="bold"
                   className="h-4 w-4 shrink-0 text-muted-foreground"
-                  aria-label="sent"
+                  aria-label="Sent"
                 />
               )
             ) : null}

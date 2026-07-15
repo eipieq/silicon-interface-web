@@ -3,7 +3,7 @@
 import * as React from "react";
 import { QRCodeCanvas } from "qrcode.react";
 import { Copy, DownloadSimple, LinkSimple } from "@phosphor-icons/react/dist/ssr";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 
 import { copyText } from "@/lib/clipboard";
 
@@ -18,8 +18,8 @@ import {
 
 // Brand tokens — kept as literals so the downloaded PNG matches the in-app
 // card pixel-for-pixel without reading computed CSS off live elements.
-const BG = "#ede8e0"; // warm beige canvas
-const INK = "#1a1a1a"; // near-black
+const BG = "#faf9f2"; // warm cream canvas
+const INK = "#1e1e1c"; // near-black
 const BORDER = "#d4cfc7"; // hairline
 const MUTED = "#666666";
 
@@ -63,23 +63,23 @@ export function ShareDialog({
   // QA §7.1: route every copy through the never-lies helper and only toast
   // success on a real copy; otherwise tell the user it failed.
   const copyLink = async () => {
-    if (await copyText(link)) toast.success("link copied");
-    else toast.error("couldn't copy - copy it manually");
+    if (await copyText(link)) toast.success("Link copied");
+    else toast.error("Couldn't copy - copy it manually");
   };
   const copyId = async () => {
     if (await copyText(carbonId)) toast.success("Carbon ID copied");
-    else toast.error("couldn't copy - copy it manually");
+    else toast.error("Couldn't copy - copy it manually");
   };
 
   const download = async () => {
     const qr = qrRef.current;
     if (!qr) {
-      toast.error("share card not ready yet - try again in a moment");
+      toast.error("Share card not ready yet - try again in a moment");
       return;
     }
     try {
       await buildShareCard({ qr, carbonId, name, link });
-      toast.success("share card downloaded");
+      toast.success("Share card downloaded");
     } catch (err) {
       // Surface the real error so the user knows what to retry.
       const msg = err instanceof Error ? err.message : "download failed";
@@ -210,7 +210,7 @@ interface BuildArgs {
  *   │                                 │
  *   │           ──── ✶ ────           │   ← hairline + brand dot
  *   │                                 │
- *   │       scan to start a chat      │   ← small TikTok Sans subtitle
+ *   │       scan to start a chat      │   ← small geometric sans subtitle
  *   │                                 │
  *   │            Shubham              │   ← display name (if provided)
  *   │         carbon-shubham          │   ← Carbon ID, mono
@@ -230,7 +230,7 @@ async function buildShareCard({ qr, carbonId, name, link }: BuildArgs): Promise<
   const SCALE = 3;
   const FRAME_INSET = 36;
 
-  // Wait for the brand webfonts (JetBrains Mono / TikTok Sans) to finish
+  // Wait for the brand webfonts (Geist / JetBrains Mono) to finish
   // loading before measuring/drawing. Canvas text falls back to a system font
   // if the face isn't ready yet, producing an off-brand card whose measured
   // widths (used for centering + truncation) are wrong too. `document.fonts`
@@ -317,7 +317,7 @@ async function buildShareCard({ qr, carbonId, name, link }: BuildArgs): Promise<
   // ---- Subtitle
   ctx.textAlign = "center";
   ctx.fillStyle = MUTED;
-  ctx.font = '500 20px "TikTok Sans", -apple-system, "Segoe UI", sans-serif';
+  ctx.font = '500 20px Geist, -apple-system, "Segoe UI", sans-serif';
   ctx.fillText("scan to start a chat", W / 2, dividerY + 48);
 
   // ---- Identity block: optional display name → Carbon ID → link
@@ -327,7 +327,7 @@ async function buildShareCard({ qr, carbonId, name, link }: BuildArgs): Promise<
   let cursorY = dividerY + 96;
   if (name && name.trim()) {
     ctx.fillStyle = INK;
-    ctx.font = '600 34px "TikTok Sans", -apple-system, "Segoe UI", sans-serif';
+    ctx.font = '600 34px Geist, -apple-system, "Segoe UI", sans-serif';
     ctx.fillText(truncateEnd(name.trim(), ctx, maxIdentityW), W / 2, cursorY);
     cursorY += 44;
   }
@@ -377,7 +377,7 @@ function truncateEnd(s: string, ctx: CanvasRenderingContext2D, maxW: number): st
   let lo = 0;
   let hi = s.length;
   while (hi - lo > 1) {
-    const mid = (lo + hi) >> 1;
+    const mid = (lo + hi) > 1;
     if (ctx.measureText(`${s.slice(0, mid)}…`).width <= maxW) lo = mid;
     else hi = mid;
   }
@@ -390,7 +390,7 @@ function truncateMid(s: string, ctx: CanvasRenderingContext2D, maxW: number): st
   let lo = 0;
   let hi = s.length;
   while (hi - lo > 2) {
-    const mid = (lo + hi) >> 1;
+    const mid = (lo + hi) > 1;
     const head = s.slice(0, mid);
     const tail = s.slice(s.length - mid);
     if (ctx.measureText(`${head}…${tail}`).width <= maxW) lo = mid;

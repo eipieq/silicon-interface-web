@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { Camera, CircleNotch } from "@phosphor-icons/react/dist/ssr";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 
 import { api, ApiError } from "@/lib/api";
 import { validateImageFile } from "@/lib/image-upload";
@@ -59,7 +59,7 @@ export function SaveContactDialog({ open, onOpenChange, peer, existing, onSaved 
     // instead of relabeling them "image/png" and uploading something broken.
     const v = validateImageFile(file);
     if (!v.ok) {
-      toast.error(v.error ?? "unsupported image");
+      toast.error(v.error ?? "Unsupported image");
       return;
     }
     setBusy(true);
@@ -98,7 +98,7 @@ export function SaveContactDialog({ open, onOpenChange, peer, existing, onSaved 
       };
       if (existing) await api.updateContact(existing.id, payload);
       else await api.saveContact({ target_kind: peer.kind, target_id: peer.id, ...payload });
-      toast.success(existing ? "contact updated" : "contact saved");
+      toast.success(existing ? "Contact updated" : "Contact saved");
       onSaved();
       onOpenChange(false);
     } catch (e) {
@@ -115,7 +115,7 @@ export function SaveContactDialog({ open, onOpenChange, peer, existing, onSaved 
     setBusy(true);
     try {
       await api.deleteContact(existing.id);
-      toast.success("contact removed");
+      toast.success("Contact removed");
       onSaved();
       onOpenChange(false);
     } catch (e) {
@@ -144,7 +144,7 @@ export function SaveContactDialog({ open, onOpenChange, peer, existing, onSaved 
               onClick={() => fileRef.current?.click()}
               disabled={busy}
               className="group relative"
-              aria-label="set contact picture"
+              aria-label="Set contact picture"
             >
               <IdAvatar seed={peer.id} src={photoUrl} size={72} family={peer.kind} />
               <span className="absolute inset-0 flex items-center justify-center bg-foreground/0 opacity-0 transition-opacity group-hover:bg-foreground/30 group-hover:opacity-100">
@@ -193,7 +193,7 @@ export function SaveContactDialog({ open, onOpenChange, peer, existing, onSaved 
               id="contact-note"
               value={note}
               onChange={(e) => setNote(e.target.value)}
-              placeholder="a mini note about them…"
+              placeholder="A mini note about them…"
               rows={3}
             />
           </div>
@@ -244,7 +244,7 @@ export function SaveContactDialog({ open, onOpenChange, peer, existing, onSaved 
             </Button>
             <Button onClick={save} disabled={busy}>
               {busy && <CircleNotch className="animate-spin" />}
-              {existing ? "save" : "save contact"}
+              {existing ? "Save" : "Save contact"}
             </Button>
           </div>
         </div>

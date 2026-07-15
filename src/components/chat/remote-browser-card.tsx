@@ -189,7 +189,7 @@ export function RemoteBrowserCard({
       {/* Footer tag. */}
       <div className="flex items-center gap-1.5 border-t px-3.5 py-2">
         <span className="h-1 w-1 shrink-0 bg-muted-foreground/60" />
-        <span className="label-mono text-[10px] tracking-wide text-muted-foreground">
+        <span className="label-mono text-[10px] text-muted-foreground">
           SILICON BROWSER SESSION
         </span>
       </div>

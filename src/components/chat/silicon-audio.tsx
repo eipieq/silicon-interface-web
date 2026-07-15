@@ -229,7 +229,7 @@ export function SiliconAudio({ url, peaks, durationMs, autoPlay = false, classNa
         step="0.05"
         value={muted ? 0 : volume}
         onChange={(event) => changeVolume(Number(event.target.value))}
-        aria-label="audio volume"
+        aria-label="Audio volume"
         className="hidden h-7 w-10 shrink-0 accent-current sm:block"
       />
       <button
@@ -311,7 +311,7 @@ function Waveform({
       onClick={handleClick}
       onKeyDown={handleKeyDown}
       role="slider"
-      aria-label="audio scrubber"
+      aria-label="Audio scrubber"
       aria-valuemin={0}
       aria-valuemax={1}
       aria-valuenow={progress}

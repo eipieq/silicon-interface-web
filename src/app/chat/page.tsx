@@ -2,8 +2,9 @@
 
 import * as React from "react";
 import { useSearchParams } from "next/navigation";
+import Link from "next/link";
 import { MagnifyingGlass, Plus } from "@phosphor-icons/react/dist/ssr";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 
 import { api, ApiError } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
@@ -128,6 +129,9 @@ import {
 } from "@/components/teams/team-filter-bar";
 import { TeamPanel } from "@/components/teams/team-panel";
 import { PaymentBanner } from "@/components/teams/payment-banner";
+import { Logo } from "@/components/logo";
+import { NotificationCenter } from "@/components/notifications/notification-center";
+import { IdAvatar } from "@/components/profile/id-avatar";
 
 // Resizable sidebar bounds + storage. Width persists across reloads.
 const SB_DEFAULT = 320;
@@ -186,7 +190,10 @@ function loadFilters(): ChatFilters {
     return {
       unread: !!f.unread,
       kinds: Array.isArray(f.kinds) ? f.kinds.filter((k) => k === "carbon" || k === "silicon") : [],
-      teams: Array.isArray(f.teams) ? f.teams.filter((t) => typeof t === "string") : [],
+      // One team at a time — drop any legacy multi-select payloads.
+      teams: Array.isArray(f.teams)
+        ? f.teams.filter((t) => typeof t === "string").slice(0, 1)
+        : [],
     };
   } catch {
     return EMPTY_FILTERS;
@@ -449,9 +456,8 @@ function ChatPageInner() {
   // are a separate "Observing" filter regardless of team.
   const hasOtherRooms = rooms.some((r) => !r.observed && roomTeams(r.room_id).size === 0);
 
-  // Teams are a multi-select FILTER (not sections): none selected → show all.
-  // Folders/grouping only make sense for a single team, so a single team chip
-  // (with no Others/Observing) still activates that team's folder view.
+  // Teams are a single-select FILTER: exactly one team (or Others / Observing).
+  // Folders/grouping apply when a real team slug is selected.
   const selectedTeamSlugs = React.useMemo(
     () => filters.teams.filter((t) => teams.some((tm) => tm.slug === t)),
     [filters.teams, teams],
@@ -464,6 +470,20 @@ function ChatPageInner() {
       : null;
   const activeTeam = activeTeamSlug ? teams.find((t) => t.slug === activeTeamSlug) : null;
   const viewedTeam = teamViewSlug ? teams.find((t) => t.slug === teamViewSlug) : null;
+
+  // Always keep exactly one team selected once memberships are known.
+  React.useEffect(() => {
+    if (teams.length === 0) return;
+    const current = filters.teams[0];
+    const valid =
+      !!current &&
+      (teams.some((t) => t.slug === current) ||
+        current === OTHERS_TAB ||
+        current === OBSERVING_TAB);
+    if (valid && filters.teams.length === 1) return;
+    const next = valid && current ? current : teams[0].slug;
+    setFilters((f) => (f.teams.length === 1 && f.teams[0] === next ? f : { ...f, teams: [next] }));
+  }, [teams, filters.teams]);
 
   // Unread totals per tab, so the team / Others / Observing tabs show a badge
   // when there's something new in a tab you're not currently looking at. Same
@@ -489,19 +509,18 @@ function ChatPageInner() {
     return { teams: teamsMap, others, observing };
   }, [rooms, roomTeams]);
 
-  // Deep-link: `/chat?teams=slug1,slug2` pre-selects those team filter chips
-  // (used by the invite page's "View team"). Applied once per distinct param.
+  // Deep-link: `/chat?teams=slug` selects that team (first slug wins).
   const teamsParam = search.get("teams");
   const appliedTeamsParamRef = React.useRef<string | null>(null);
   React.useEffect(() => {
     if (!teamsParam) return;
     if (appliedTeamsParamRef.current === teamsParam) return;
     appliedTeamsParamRef.current = teamsParam;
-    const slugs = teamsParam
+    const slug = teamsParam
       .split(",")
       .map((s) => s.trim())
-      .filter(Boolean);
-    if (slugs.length) setFilters((f) => ({ ...f, teams: slugs }));
+      .filter(Boolean)[0];
+    if (slug) setFilters((f) => ({ ...f, teams: [slug] }));
   }, [teamsParam]);
 
   // Persist the sidebar filters so a reload restores them.
@@ -1144,11 +1163,14 @@ function ChatPageInner() {
     return list;
   }, [rooms, filters, sidebarQuery, roomTeams]);
 
-  const filtersActive = filters.unread || filters.kinds.length > 0 || filters.teams.length > 0;
+  // If kind/unread filters zero out the list, clear those — keep the active team.
   React.useEffect(() => {
-    if (loading || sidebarQuery.trim() || !filtersActive) return;
-    if (rooms.length > 0 && filtered.length === 0) setFilters(EMPTY_FILTERS);
-  }, [filtered.length, filtersActive, loading, rooms.length, sidebarQuery]);
+    if (loading || sidebarQuery.trim()) return;
+    if (!(filters.unread || filters.kinds.length > 0)) return;
+    if (rooms.length > 0 && filtered.length === 0) {
+      setFilters((f) => ({ ...f, unread: false, kinds: [] }));
+    }
+  }, [filtered.length, filters.kinds, filters.unread, loading, rooms.length, sidebarQuery]);
 
   // Folders aggregate across the teams currently in view: the selected teams,
   // or — when no team is selected — ALL teams (so folders still show by
@@ -1373,7 +1395,7 @@ function ChatPageInner() {
         className={cn(
           // `min-h-0` so the room list scrolls *inside* the aside instead of
           // pushing the page taller than the viewport.
-          "relative z-10 min-h-0 w-full shrink-0 flex-col border-r bg-sidebar shadow-[1px_0_14px_-3px_rgba(60,50,36,0.12)] md:flex md:w-[var(--sidebar-w)]",
+          "relative min-h-0 w-full shrink-0 flex-col border-r border-border bg-sidebar md:flex md:w-[var(--sidebar-w)]",
           selected || viewedTeam ? "hidden" : "flex",
         )}
       >
@@ -1387,36 +1409,47 @@ function ChatPageInner() {
           onPointerDown={startResize}
           role="separator"
           aria-orientation="vertical"
-          aria-label="resize sidebar"
+          aria-label="Resize sidebar"
           className="absolute right-0 top-0 z-10 hidden h-full w-1.5 cursor-col-resize transition-colors hover:bg-border md:block"
         />
-        {/* Teams slider — above the search, acts as a multi-select filter. */}
-        <TeamSlider
-          filters={filters}
-          onChange={setFilters}
-          teams={orderedTeams.map((t) => ({ slug: t.slug, name: t.name, logo_url: t.logo_url }))}
-          hasOthers={hasOtherRooms}
-          hasObserving={hasObservedRooms}
-          unread={unreadByTab}
-          onOpenTeamSettings={(slug) => navigate(`/chat?team=${encodeURIComponent(slug)}`)}
-        />
+
+        {/* Header — brand left, active team right. Height matches RoomView. */}
+        <div className="flex h-[68px] items-center justify-between gap-2 border-b px-3">
+          <Link
+            href="/"
+            aria-label="Silicon Interface - home"
+            className="min-w-0 shrink transition-opacity hover:opacity-80"
+          >
+            <Logo size={26} withWordmark />
+          </Link>
+          <TeamSlider
+            filters={filters}
+            onChange={setFilters}
+            teams={orderedTeams.map((t) => ({ slug: t.slug, name: t.name, logo_url: t.logo_url }))}
+            hasOthers={hasOtherRooms}
+            hasObserving={hasObservedRooms}
+            unread={unreadByTab}
+            onOpenTeamSettings={(slug) => navigate(`/chat?team=${encodeURIComponent(slug)}`)}
+          />
+        </div>
+
         {/* Search + new chat. */}
         <div className="flex h-[52px] items-stretch border-b">
-          <div className="flex flex-1 items-center gap-2 pl-6 pr-3 transition-colors focus-within:bg-accent/30">
+          <div className="flex flex-1 items-center gap-2 px-4 transition-colors focus-within:bg-accent/30">
             <MagnifyingGlass className="h-3.5 w-3.5 shrink-0 opacity-60" />
             <input
               value={sidebarQuery}
               onChange={(e) => setSidebarQuery(e.target.value)}
-              placeholder="search Carbons + Silicons"
+              placeholder="Search Carbons + Silicons"
               className="h-full w-full min-w-0 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
             />
           </div>
           <button
             type="button"
             onClick={() => setDialogOpen(true)}
-            aria-label="new chat"
-            title="new chat"
-            className="m-2 grid h-8 w-8 shrink-0 self-center place-items-center border border-border text-foreground transition-colors hover:bg-accent"
+            aria-label="New chat"
+            title="New chat"
+            className="m-2 grid h-8 w-8 shrink-0 self-center place-items-center rounded-full bg-primary text-primary-foreground transition-colors hover:bg-primary/90"
           >
             <Plus className="h-4 w-4" />
           </button>
@@ -1441,6 +1474,37 @@ function ChatPageInner() {
           ungroupedRooms={ungroupedRooms}
           groupControls={groupControls}
         />
+
+        {/* Footer — account + legal (low-frequency; docked like Slack/Linear). */}
+        <div className="mt-auto flex items-center gap-2 border-t px-3 py-2.5">
+          {carbon ? (
+            <>
+              <Link
+                href="/settings"
+                aria-label={`@${carbon.username} - profile`}
+                title="Profile"
+                className="flex min-w-0 flex-1 items-center gap-2 rounded-lg px-1.5 py-1 transition-colors hover:bg-accent"
+              >
+                <IdAvatar
+                  seed={carbon.carbon_id}
+                  src={carbon.profile_photo_url}
+                  asciiSrc={carbon.profile_ascii_url}
+                  size={32}
+                />
+                <span className="min-w-0 truncate text-sm font-medium">@{carbon.username}</span>
+              </Link>
+              <NotificationCenter ownerId={carbon.carbon_id} />
+            </>
+          ) : (
+            <div className="flex-1" />
+          )}
+          <Link
+            href="/terms"
+            className="shrink-0 px-1.5 text-[11px] font-medium text-muted-foreground transition-colors hover:text-foreground"
+          >
+            TOS
+          </Link>
+        </div>
       </aside>
 
       {selectedRoom ? (
@@ -1457,15 +1521,14 @@ function ChatPageInner() {
         <TeamPanel
           slug={viewedTeam.slug}
           initialTab={(search.get("tab") as React.ComponentProps<typeof TeamPanel>["initialTab"]) ?? undefined}
-          onClose={() => navigate("/chat")}
           onRoomOpened={openRoom}
         />
       ) : (
-        <section className="hidden flex-1 items-center justify-center bg-muted/20 md:flex">
+        <section className="hidden flex-1 items-center justify-center bg-background md:flex">
           <div className="max-w-md space-y-3 text-center">
-            <h2 className="text-2xl font-bold tracking-tight">welcome</h2>
+            <h2 className="text-2xl font-bold tracking-tight">Welcome</h2>
             <p className="text-sm text-muted-foreground">
-              Pick a conversation, or click <strong>new</strong> to start a direct conversation
+              Pick a conversation, or click <strong>New</strong> to start a direct conversation
               with a Carbon or a Silicon.
             </p>
           </div>

@@ -9,9 +9,8 @@ import {
   ImageSquare,
   LinkSimple,
   UploadSimple,
-  X,
 } from "@phosphor-icons/react/dist/ssr";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 
 import { api, ApiError } from "@/lib/api";
 import { env } from "@/lib/env";
@@ -50,12 +49,10 @@ import type { Cron } from "@/lib/types";
 
 export function TeamPanel({
   slug,
-  onClose,
   initialTab,
   onRoomOpened,
 }: {
   slug: string;
-  onClose?: () => void;
   initialTab?: TeamPanelTab;
   onRoomOpened?: (room: Room) => void;
 }) {
@@ -64,7 +61,6 @@ export function TeamPanel({
       <TeamPanelBody
         key={slug}
         slug={slug}
-        onClose={onClose}
         initialTab={initialTab}
         onRoomOpened={onRoomOpened}
       />
@@ -76,12 +72,10 @@ type TeamPanelTab = "overview" | "structure" | "members" | "crons" | "invites" |
 
 function TeamPanelBody({
   slug,
-  onClose,
   initialTab,
   onRoomOpened,
 }: {
   slug: string;
-  onClose?: () => void;
   initialTab?: TeamPanelTab;
   onRoomOpened?: (room: Room) => void;
 }) {
@@ -143,45 +137,41 @@ function TeamPanelBody({
 
   return (
     <>
-      <div className="flex min-h-[72px] items-center justify-between gap-3 border-b px-8">
-        <div className="flex min-w-0 items-center gap-3">
-          <IdAvatar seed={`team:${team.slug}`} src={team.logo_url} size={42} family="team" />
-          <div className="min-w-0">
-            <div className="truncate text-xl font-semibold">{team.name}</div>
-            <div className="label-mono mt-1">{slug}</div>
-          </div>
-        </div>
-        <div className="flex items-center gap-3">
-          {onClose ? (
-            <Button size="icon" variant="ghost" onClick={onClose} aria-label="close team">
-              <X />
-            </Button>
-          ) : null}
-        </div>
+      <div className="px-8 pt-6">
+        <h1 className="text-3xl font-bold tracking-tight">Workspace</h1>
       </div>
 
-      <div className="no-scrollbar flex h-12 shrink-0 items-stretch overflow-x-auto border-b px-6">
-        {tabs.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            onClick={() => setTab(item.id)}
-            className={cn(
-              "relative h-full shrink-0 px-4 text-sm font-medium transition-colors",
-              tab === item.id
-                ? "text-foreground after:absolute after:inset-x-4 after:bottom-[-1px] after:h-[3px] after:bg-black"
-                : "text-muted-foreground hover:text-foreground",
-            )}
-          >
-            {item.label}
-          </button>
-        ))}
-      </div>
+      <div className="min-h-0 flex-1 overflow-y-auto px-8 pb-6 pt-5">
+        <nav
+          className="no-scrollbar mb-6 inline-flex max-w-full gap-1 overflow-x-auto rounded-lg bg-muted p-1"
+          role="tablist"
+          aria-label="Team sections"
+        >
+          {tabs.map((item) => {
+            const selected = tab === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                role="tab"
+                aria-selected={selected}
+                onClick={() => setTab(item.id)}
+                className={cn(
+                  "w-[5.5rem] shrink-0 rounded-md py-2 text-center text-sm font-medium transition-all",
+                  selected
+                    ? "bg-background text-foreground shadow-sm"
+                    : "text-muted-foreground hover:text-foreground",
+                )}
+              >
+                {item.label}
+              </button>
+            );
+          })}
+        </nav>
 
-      <div className="min-h-0 flex-1 overflow-y-auto px-8 py-6">
         {tab === "overview" && (
           <div className="space-y-6">
-            <ReactivityKpi slug={slug} className="w-full p-4 [&_span.font-mono]:text-3xl" />
+            <ReactivityKpi slug={slug} className="w-full [&_[data-reactivity-count]]:text-3xl" />
             <div className="grid gap-6 xl:grid-cols-2">
               <MembersPreview
                 members={members}
@@ -193,7 +183,7 @@ function TeamPanelBody({
           </div>
         )}
         {tab === "structure" && (
-          <Section title="structure">
+          <Section title="Structure">
             {structureSvg ? (
               <SvgStructureFrame svg={structureSvg} />
             ) : structureDsl ? (
@@ -246,7 +236,7 @@ function SvgStructureFrame({ svg }: { svg: string }) {
   return (
     <div className="h-[min(74vh,820px)] min-h-[460px] overflow-hidden border bg-card">
       <iframe
-        title="team structure"
+        title="Team structure"
         srcDoc={srcDoc}
         className="h-full w-full"
         sandbox=""
@@ -343,7 +333,7 @@ function QuarkStructureFrame({ dsl }: { dsl: string }) {
     <div className="relative h-[min(70vh,760px)] min-h-[420px] overflow-hidden border bg-card">
       <iframe
         ref={iframeRef}
-        title="team structure"
+        title="Team structure"
         srcDoc={srcDoc}
         className="h-full w-full"
         sandbox="allow-scripts allow-same-origin"
@@ -375,9 +365,11 @@ function MembersPreview({
   return (
     <Section title={`members · ${visibleMembers.length}`}>
       {preview.length === 0 ? (
-        <p className="border bg-muted/40 p-4 text-sm text-muted-foreground">No members in this team yet.</p>
+        <p className="rounded-lg border bg-muted/40 p-4 text-sm text-muted-foreground">
+          No members in this team yet.
+        </p>
       ) : (
-        <ul className="divide-y border">
+        <ul className="divide-y overflow-hidden rounded-lg border">
           {preview.map((m) => {
             const handle = teamMemberHandle(m);
             return (
@@ -427,49 +419,51 @@ function MembersSection({
 
   return (
     <Section title={`members · ${visibleMembers.length}`}>
-      <div className="flex h-10 items-stretch border-b">
-        <MemberTab
-          active={active === "carbon"}
-          count={carbons.length}
-          label="Carbons"
-          onClick={() => setActive("carbon")}
-        />
-        <MemberTab
-          active={active === "silicon"}
-          count={silicons.length}
-          label="Silicons"
-          onClick={() => setActive("silicon")}
-        />
-      </div>
-      {rows.length === 0 ? (
-        <p className="border px-3 py-6 text-sm text-muted-foreground">No {active}s in this team.</p>
-      ) : (
-        <ul className="divide-y border-x border-b">
-          {rows.map((m) => {
-            const handle = teamMemberHandle(m);
-            return (
-              <li key={m.id} className="flex items-center justify-between gap-3 px-3 py-3 text-sm">
-                <span className="flex min-w-0 items-center gap-3">
-                  <IdAvatar
-                    seed={`${m.member_kind}:${m.member_handle ?? m.member_id}`}
-                    src={m.member_photo_url}
-                    size={34}
-                    family={memberAvatarFamily(m)}
-                  />
-                  <span className="min-w-0">
-                    <span className="block truncate font-medium">{handle}</span>
-                    <span className="label-mono">{m.member_kind}</span>
+      <div className="overflow-hidden rounded-lg border">
+        <div className="flex h-10 items-stretch border-b">
+          <MemberTab
+            active={active === "carbon"}
+            count={carbons.length}
+            label="Carbons"
+            onClick={() => setActive("carbon")}
+          />
+          <MemberTab
+            active={active === "silicon"}
+            count={silicons.length}
+            label="Silicons"
+            onClick={() => setActive("silicon")}
+          />
+        </div>
+        {rows.length === 0 ? (
+          <p className="px-3 py-6 text-sm text-muted-foreground">No {active}s in this team.</p>
+        ) : (
+          <ul className="divide-y">
+            {rows.map((m) => {
+              const handle = teamMemberHandle(m);
+              return (
+                <li key={m.id} className="flex items-center justify-between gap-3 px-3 py-3 text-sm">
+                  <span className="flex min-w-0 items-center gap-3">
+                    <IdAvatar
+                      seed={`${m.member_kind}:${m.member_handle ?? m.member_id}`}
+                      src={m.member_photo_url}
+                      size={34}
+                      family={memberAvatarFamily(m)}
+                    />
+                    <span className="min-w-0">
+                      <span className="block truncate font-medium">{handle}</span>
+                      <span className="label-mono">{m.member_kind}</span>
+                    </span>
                   </span>
-                </span>
-                <span className="flex shrink-0 items-center gap-2">
-                  <span className="label-mono">{m.role}</span>
-                  <MessageMemberButton member={m} onRoomOpened={onRoomOpened} />
-                </span>
-              </li>
-            );
-          })}
-        </ul>
-      )}
+                  <span className="flex shrink-0 items-center gap-2">
+                    <span className="label-mono">{m.role}</span>
+                    <MessageMemberButton member={m} onRoomOpened={onRoomOpened} />
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </div>
     </Section>
   );
 }
@@ -610,7 +604,7 @@ function BillingSection({ slug }: { slug: string }) {
     if (!safeSession.get(`si:checkout:${slug}`)) return;
     safeSession.remove(`si:checkout:${slug}`);
     if (!data.pending || (data.pending.amount_cents ?? 0) === 0) {
-      toast.success("> balance cleared");
+      toast.success("> Balance cleared");
     }
   }, [data, slug]);
 
@@ -678,7 +672,7 @@ function BillingSection({ slug }: { slug: string }) {
 
   if (!data) {
     return (
-      <Section title="billing">
+      <Section title="Billing">
         <div className="grid place-items-center py-6 text-muted-foreground">
           <Spinner className="text-base" />
         </div>
@@ -735,11 +729,11 @@ function BillingSection({ slug }: { slug: string }) {
   const statusCopy = billingStatusCopy(data);
 
   return (
-    <Section title="billing">
+    <Section title="Billing">
       <div className="space-y-6">
         <div className="grid gap-4 border bg-card p-5 md:grid-cols-[1fr_auto] md:items-end">
           <div className="min-w-0 space-y-3">
-            <div className="label-mono">pending balance</div>
+            <div className="label-mono">Pending balance</div>
             {mixedCurrencies ? (
               // Multiple currencies: render each separately. `break-words`/the
               // min-w-0 parent keep a huge total from blowing out the layout
@@ -799,7 +793,7 @@ function BillingSection({ slug }: { slug: string }) {
 
         <div className="space-y-4">
           <div className="space-y-2">
-            <Label>ledger</Label>
+            <Label>Ledger</Label>
             {data.cycles.length === 0 ? (
               <p className="border bg-muted/40 p-4 text-sm text-muted-foreground">
                 No billing cycles yet.
@@ -810,7 +804,7 @@ function BillingSection({ slug }: { slug: string }) {
           </div>
 
           <div className="border bg-background p-4">
-            <Label>active add-ons</Label>
+            <Label>Active add-ons</Label>
             {data.addons.length === 0 ? (
               <p className="mt-3 text-sm text-muted-foreground">No active add-ons.</p>
             ) : (
@@ -1140,7 +1134,7 @@ function InviteSection({ slug }: { slug: string }) {
     if (!ok) return;
     const updated = await api.disableInvite(slug, invite.id);
     setInvites((prev) => prev.map((i) => (i.id === updated.id ? updated : i)));
-    toast.success("invite link disabled");
+    toast.success("Invite link disabled");
   });
 
   const inviteLink = (invite: Invite) =>
@@ -1170,9 +1164,9 @@ function InviteSection({ slug }: { slug: string }) {
             className="shrink-0"
             onClick={() => {
               navigator.clipboard.writeText(link);
-              toast.success("link copied");
+              toast.success("Link copied");
             }}
-            aria-label="copy invite link"
+            aria-label="Copy invite link"
           >
             <Copy />
           </Button>
@@ -1224,9 +1218,9 @@ function InviteSection({ slug }: { slug: string }) {
   };
 
   return (
-    <Section title="invites">
+    <Section title="Invites">
       <div className="mb-4 border bg-card p-4">
-        <div className="label-mono">invite access</div>
+        <div className="label-mono">Invite access</div>
         <p className="mt-1 text-sm text-muted-foreground">
           Choose whether the next link or email invite joins the whole team or only one Silicon.
         </p>
@@ -1288,7 +1282,7 @@ function InviteSection({ slug }: { slug: string }) {
           <div className="space-y-4 p-4">
             <div className="flex items-end gap-3">
               <div className="space-y-1">
-                <Label htmlFor="maxuses">seats</Label>
+                <Label htmlFor="maxuses">Seats</Label>
                 <Input
                   id="maxuses"
                   type="number"
@@ -1364,7 +1358,7 @@ function InviteSection({ slug }: { slug: string }) {
           </div>
           <div className="space-y-3 p-4">
             <div className="space-y-1">
-              <Label htmlFor="invemail">email</Label>
+              <Label htmlFor="invemail">Email</Label>
               <Input
                 id="invemail"
                 type="email"
@@ -1532,7 +1526,7 @@ function SettingsSection({ team, onSaved }: { team: Team; onSaved: (t: Team) => 
     try {
       const updated = await api.uploadTeamLogo(team.slug, file);
       onSaved(updated);
-      toast.success("team logo updated");
+      toast.success("Team logo updated");
     } catch (e) {
       toast.error(e instanceof ApiError ? e.message : String(e));
     } finally {
@@ -1555,7 +1549,7 @@ function SettingsSection({ team, onSaved }: { team: Team; onSaved: (t: Team) => 
       window.localStorage.removeItem(settingsDraftKey(team.slug));
       setDraft(draftFromTeam(updated));
       onSaved(updated);
-      toast.success("settings saved");
+      toast.success("Settings saved");
     } catch (e) {
       toast.error(e instanceof ApiError ? e.message : String(e));
     } finally {
@@ -1564,7 +1558,7 @@ function SettingsSection({ team, onSaved }: { team: Team; onSaved: (t: Team) => 
   };
 
   return (
-    <Section title="settings (heads only)">
+    <Section title="Settings (heads only)">
       <div className="space-y-4">
         <div className="grid gap-4 border bg-card p-4 sm:grid-cols-[88px_1fr] sm:items-center">
           <div className="relative size-20 overflow-hidden border bg-background">
@@ -1585,7 +1579,7 @@ function SettingsSection({ team, onSaved }: { team: Team; onSaved: (t: Team) => 
             <div className="space-y-1">
               <div className="flex items-center gap-2">
                 <ImageSquare className="h-4 w-4" />
-                <Label htmlFor="team-logo">team logo</Label>
+                <Label htmlFor="team-logo">Team logo</Label>
               </div>
               <p className="text-sm text-muted-foreground">
                 Upload a square mark for the team tab, sidebar, and Glass workspace.
@@ -1621,7 +1615,7 @@ function SettingsSection({ team, onSaved }: { team: Team; onSaved: (t: Team) => 
         </div>
 
         <div className="space-y-1">
-          <Label htmlFor="teamname">team name</Label>
+          <Label htmlFor="teamname">Team name</Label>
           <Input
             id="teamname"
             value={draft.name}
@@ -1645,7 +1639,7 @@ function SettingsSection({ team, onSaved }: { team: Team; onSaved: (t: Team) => 
 
         <div className={draft.verify ? "space-y-2" : "pointer-events-none space-y-2 opacity-50"}>
           <div className="space-y-1">
-            <Label htmlFor="wldomains">allowed domains</Label>
+            <Label htmlFor="wldomains">Allowed domains</Label>
             <Input
               id="wldomains"
               placeholder="acme.com, acme.io"
@@ -1655,7 +1649,7 @@ function SettingsSection({ team, onSaved }: { team: Team; onSaved: (t: Team) => 
             />
           </div>
           <div className="space-y-1">
-            <Label htmlFor="wlemails">allowed emails</Label>
+            <Label htmlFor="wlemails">Allowed emails</Label>
             <Input
               id="wlemails"
               placeholder="ceo@acme.com"

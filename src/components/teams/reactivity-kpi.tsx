@@ -1,13 +1,16 @@
 "use client";
 
 import * as React from "react";
-import { Pulse } from "@phosphor-icons/react/dist/ssr";
+import { Info } from "@phosphor-icons/react/dist/ssr";
 
 import { api, type ReactivityBucket } from "@/lib/api";
 import { loadLastReactivity, saveLastReactivity } from "@/lib/reactivity-cache";
 import { cn } from "@/lib/utils";
 
 import { ReactivityBucketToggle, ReactivityGraph } from "./reactivity-graph";
+
+const REACTIVITY_INFO =
+  "Total Silicon triggers for this team. The count updates live; the chart shows growth over the selected window.";
 
 /**
  * The Reactivity KPI — a Silicon-trigger count Glass returns, polled every 2s.
@@ -68,30 +71,53 @@ export function ReactivityKpi({ slug, className }: { slug: string; className?: s
   return (
     <div
       className={cn(
-        "border bg-[var(--terminal-bg)] p-5 text-[var(--terminal-fg)]",
+        "surface overflow-hidden border bg-background text-foreground",
         className,
       )}
     >
-      <div className="flex items-start justify-between gap-4">
-        <div className="label-mono flex items-center gap-2 text-[var(--terminal-accent)]">
-          <Pulse className="h-3.5 w-3.5" weight="fill" /> reactivity
+      <div className="px-4 pt-4">
+        <div className="flex items-center justify-between gap-4">
+          <div className="flex items-center gap-1.5">
+            <span className="text-sm font-semibold uppercase tracking-[0.06em] text-blue">
+              Reactivity
+            </span>
+            <span className="group/info relative inline-flex">
+              <button
+                type="button"
+                className="inline-flex size-[18px] items-center justify-center text-blue-soft transition-colors hover:text-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                aria-label="About reactivity"
+              >
+                <Info className="size-4" weight="bold" aria-hidden />
+              </button>
+              <span
+                role="tooltip"
+                className="pointer-events-none absolute left-0 top-full z-10 mt-1.5 w-52 rounded-md border bg-popover px-2.5 py-2 text-xs normal-case leading-snug tracking-normal text-popover-foreground opacity-0 shadow-sm transition-opacity group-hover/info:opacity-100 group-focus-within/info:opacity-100"
+              >
+                {REACTIVITY_INFO}
+              </span>
+            </span>
+          </div>
+          <ReactivityBucketToggle bucket={bucket} onChange={setBucket} />
         </div>
-        <ReactivityBucketToggle bucket={bucket} onChange={setBucket} />
+        <div className="mt-3 flex items-baseline gap-1.5">
+          <span
+            data-reactivity-count
+            className="font-mono text-4xl font-bold tabular-nums tracking-[-0.03em] text-foreground"
+          >
+            {shown.toLocaleString()}
+          </span>
+          <span
+            className={cn(
+              "text-sm text-blue transition-opacity",
+              climbing ? "opacity-100" : "opacity-0",
+            )}
+            aria-hidden={!climbing}
+          >
+            ▲
+          </span>
+        </div>
       </div>
-      <div className="mt-2 flex items-baseline gap-2">
-        <span className="font-mono text-4xl font-bold tabular-nums">
-          {shown.toLocaleString()}
-        </span>
-        <span
-          className={cn(
-            "text-sm text-[var(--terminal-accent)] transition-opacity",
-            climbing ? "opacity-100" : "opacity-0",
-          )}
-        >
-          ▲
-        </span>
-      </div>
-      <p className="mt-1 text-xs text-[var(--terminal-accent)]">silicon triggers · live</p>
+      {/* Full-bleed chart — no side padding so the series reads edge to edge. */}
       <ReactivityGraph slug={slug} bucket={bucket} className="mt-4" />
     </div>
   );

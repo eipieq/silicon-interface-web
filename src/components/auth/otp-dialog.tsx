@@ -54,8 +54,8 @@ export function OtpDialog({
               type="button"
               onClick={onEdit}
               className="text-muted-foreground transition-colors hover:text-foreground"
-              aria-label="edit"
-              title="edit"
+              aria-label="Edit"
+              title="Edit"
             >
               <PencilSimple className="h-3.5 w-3.5" />
             </button>

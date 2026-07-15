@@ -99,31 +99,31 @@ export function StudioToolbar({
           variant="ghost"
           onClick={onUndo}
           disabled={!canUndo}
-          aria-label="undo last markup"
+          aria-label="Undo last markup"
           aria-keyshortcuts="Control+Z Meta+Z"
-          title="undo last markup"
+          title="Undo last markup"
         >
           <ArrowUUpLeft className="h-4 w-4" /> undo
         </Button>
         <div className="mx-1 h-5 w-px bg-border" />
-        <div className="flex items-center gap-1" aria-label="zoom controls">
+        <div className="flex items-center gap-1" aria-label="Zoom controls">
           <Button
             size="icon"
             variant="ghost"
             onClick={onZoomOut}
             disabled={!canZoomOut}
-            aria-label="zoom out"
+            aria-label="Zoom out"
             aria-keyshortcuts="-"
-            title="zoom out"
+            title="Zoom out"
           >
             <Minus className="h-4 w-4" />
           </Button>
           <button
             type="button"
             onClick={onZoomReset}
-            aria-label="reset zoom"
+            aria-label="Reset zoom"
             aria-keyshortcuts="0"
-            title="reset zoom"
+            title="Reset zoom"
             className="label-mono h-8 min-w-12 border border-transparent px-1 text-center text-[11px] text-foreground transition-colors hover:border-border"
           >
             {Math.round(zoom * 100)}%
@@ -133,9 +133,9 @@ export function StudioToolbar({
             variant="ghost"
             onClick={onZoomIn}
             disabled={!canZoomIn}
-            aria-label="zoom in"
+            aria-label="Zoom in"
             aria-keyshortcuts="+"
-            title="zoom in"
+            title="Zoom in"
           >
             <Plus className="h-4 w-4" />
           </Button>
@@ -155,7 +155,7 @@ export function StudioToolbar({
           size="sm"
           onClick={onAttach}
           disabled={!canAttach || attaching}
-          aria-label="attach annotations to chat"
+          aria-label="Attach annotations to chat"
         >
           {attaching ? (
             <CircleNotch className="h-4 w-4 animate-spin" />

@@ -59,7 +59,7 @@ export function roomDisplay(room: Room): RoomDisplay {
     // instead of room.name (which often defaults to the *creator's* handle,
     // i.e. "me"). #3
     return {
-      name: "new chat",
+      name: "New chat",
       handle: room.room_id,
       photoUrl: null,
       asciiUrl: null,

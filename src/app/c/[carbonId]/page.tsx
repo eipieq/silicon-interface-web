@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { useParams, useRouter } from "next/navigation";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 
 import { api } from "@/lib/api";
 import { authStore } from "@/lib/auth";
@@ -40,7 +40,7 @@ export default function CarbonDeepLink() {
 
   return (
     <main className="grid min-h-screen place-items-center">
-      <span className="text-sm text-muted-foreground">opening chat…</span>
+      <span className="text-sm text-muted-foreground">Opening chat…</span>
     </main>
   );
 }

@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useRouter } from "next/navigation";
 import { SignOut } from "@phosphor-icons/react/dist/ssr";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 
 import { authStore } from "@/lib/auth";
 import { track } from "@/lib/analytics";
@@ -18,14 +18,14 @@ export default function SettingsPage() {
   const logout = () => {
     track.loggedOut();
     authStore.clear();
-    toast.success("logged out");
+    toast.success("Logged out");
     router.replace("/auth/login");
   };
 
   return (
     <div className="space-y-6">
       <header className="space-y-1">
-        <h1 className="text-3xl font-bold tracking-tight">profile</h1>
+        <h1 className="text-3xl font-bold tracking-tight">Profile</h1>
         <p className="text-sm text-muted-foreground">Your name, photo, tagline, and timezone.</p>
       </header>
 

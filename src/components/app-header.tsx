@@ -29,7 +29,7 @@ export function AppHeader(_: Props) {
             <Link
               href="/settings"
               aria-label={`@${carbon.username} - profile`}
-              title="profile"
+              title="Profile"
               className="transition-opacity hover:opacity-80"
             >
               <IdAvatar seed={carbon.carbon_id} src={carbon.profile_photo_url} asciiSrc={carbon.profile_ascii_url} size={36} />

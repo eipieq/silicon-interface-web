@@ -14,7 +14,7 @@ import {
   PencilSimple,
   X,
 } from "@phosphor-icons/react/dist/ssr";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 
 import { api, ApiError } from "@/lib/api";
 import { authStore } from "@/lib/auth";
@@ -186,7 +186,7 @@ function isHeic(file: File): boolean {
 
 /** Returns an error string if the file can't be attached, or null if it's OK. */
 function validateFile(file: File): string | null {
-  if (file.size === 0) return "that file is empty (0 bytes).";
+  if (file.size === 0) return "That file is empty (0 bytes).";
   if (file.size > MAX_FILE_BYTES) {
     return `that file is too large (max ${Math.round(MAX_FILE_BYTES / 1024 / 1024 / 1024)} GB).`;
   }
@@ -318,7 +318,7 @@ function StagedAttachment({
         setPreviewOpen(true);
       }
     } catch {
-      toast.error("couldn't open attachment");
+      toast.error("Couldn't open attachment");
     }
   };
 
@@ -358,7 +358,7 @@ function StagedAttachment({
           <FileName name={name} className="text-xs font-medium" />
           <div className="label-mono text-[10px] text-muted-foreground">
             {failed
-              ? "upload failed"
+              ? "Upload failed"
               : uploading
               ? size > 0
                 ? `${formatBytes(uploadLoaded ?? (size * (uploadPct ?? 0)) / 100)} / ${formatBytes(size)} (${uploadPct}%)`
@@ -383,7 +383,7 @@ function StagedAttachment({
         variant="ghost"
         className="shrink-0"
         onClick={onRemove}
-        aria-label={uploading ? "cancel upload" : "remove attachment"}
+        aria-label={uploading ? "Cancel upload" : "Remove attachment"}
       >
         <X className="h-3.5 w-3.5" />
       </Button>
@@ -598,7 +598,7 @@ function previewOf(ev: Event): string {
   }
   if (ev.type === "m.image") return "photo";
   if (ev.type === "m.file") return String(c.filename ?? c.caption ?? "attachment");
-  if (ev.type === "m.voice") return "voice note";
+  if (ev.type === "m.voice") return "Voice note";
   if (ev.type === "m.remote_browser") return "Silicon Browser link";
   if (ev.type === "m.tts") return "audio";
   return ev.type;
@@ -633,7 +633,7 @@ function AnnotationChip({ draft, onRemove }: { draft: AnnotationDraft; onRemove:
           {shown ? ` · ${shown}${more}` : ""}
         </div>
       </div>
-      <Button size="icon" variant="ghost" className="shrink-0" onClick={onRemove} aria-label="remove annotations">
+      <Button size="icon" variant="ghost" className="shrink-0" onClick={onRemove} aria-label="Remove annotations">
         <X className="h-3.5 w-3.5" />
       </Button>
     </div>
@@ -661,11 +661,11 @@ function runSlashCommand(body: string): {
     case "clear":
       return { handled: true, clearReply: true };
     case "sudo":
-      toast.error("permission denied"); // §7e — the xkcd sandwich
+      toast.error("Permission denied"); // §7e — the xkcd sandwich
       return { handled: true };
     case "help":
     case "?":
-      toast.message("commands", { description: SLASH_HELP });
+      toast.message("Commands", { description: SLASH_HELP });
       return { handled: true };
     default:
       return { handled: false }; // unknown — send the "/…" text literally
@@ -697,7 +697,7 @@ export function Composer({
   onRestoreDraftConsumed,
   onCancelHeldLast,
   sendDisabled = false,
-  sendDisabledReason = "sending is disabled",
+  sendDisabledReason = "Sending is disabled",
 }: Props) {
   const [text, setText] = React.useState("");
   const annotationFeedbackRef = React.useRef(new Map<string, string>());
@@ -876,7 +876,7 @@ export function Composer({
   const attachFiles = React.useCallback(
     (list: FileList | File[] | null | undefined) => {
       if (isEditing) {
-        toast.message("finish editing before adding attachments.");
+        toast.message("Finish editing before adding attachments.");
         return;
       }
       const incoming = list ? Array.from(list) : [];
@@ -1551,7 +1551,7 @@ export function Composer({
     }
     const nextBody = text.trim();
     if (editingEvent.type === "m.text" && !nextBody) {
-      toast.error("message body is required.");
+      toast.error("Message body is required.");
       return;
     }
 
@@ -1718,7 +1718,7 @@ export function Composer({
           return item;
         }),
       );
-      if (!extended.some(Boolean)) throw new Error("held message is no longer waiting");
+      if (!extended.some(Boolean)) throw new Error("Held message is no longer waiting");
       const deadline = Math.max(...queued.map((item) => Date.parse(item.releaseAt)));
       clearDelayTimer();
       setQueuePaused(false);
@@ -2028,11 +2028,11 @@ export function Composer({
         return detail.media.transcript;
       }
       if (detail.media.transcription_status === "failed") {
-        throw new Error("voice transcription failed - tap retry to try again");
+        throw new Error("Voice transcription failed - tap retry to try again");
       }
       await new Promise((resolve) => window.setTimeout(resolve, 750));
     }
-    throw new Error("voice transcription is taking longer than usual - tap retry shortly");
+    throw new Error("Voice transcription is taking longer than usual - tap retry shortly");
   };
 
   const uploadVoice = async (blob: Blob, durationMs: number) => {
@@ -2133,7 +2133,7 @@ export function Composer({
       setPendingVoice(draft);
       await saveVoiceDraft(roomId, draft);
       if (!(e instanceof DOMException && e.name === "AbortError")) {
-        toast.error("voice note failed to send - tap retry to try again.");
+        toast.error("Voice note failed to send - tap retry to try again.");
       }
     } finally {
       setBusy(false);
@@ -2196,7 +2196,7 @@ export function Composer({
           <button
             type="button"
             onClick={onClearReply}
-            aria-label="cancel reply"
+            aria-label="Cancel reply"
             className="text-muted-foreground hover:text-foreground"
           >
             <X className="h-3.5 w-3.5" />
@@ -2208,7 +2208,7 @@ export function Composer({
           <PencilSimple className="h-3.5 w-3.5 shrink-0 opacity-60" />
           <div className="min-w-0 flex-1">
             <div className="label-mono text-[10px] opacity-60">
-              {editingHeld ? "editing held message" : "editing message"}
+              {editingHeld ? "Editing held message" : "Editing message"}
             </div>
             <div className="truncate text-foreground/80">
               {editingEvent.sender_handle ? `@${editingEvent.sender_handle}` : "message"}
@@ -2217,7 +2217,7 @@ export function Composer({
           <button
             type="button"
             onClick={cancelEdit}
-            aria-label="cancel edit"
+            aria-label="Cancel edit"
             className="text-muted-foreground hover:text-foreground"
           >
             <X className="h-3.5 w-3.5" />
@@ -2276,7 +2276,7 @@ export function Composer({
             size="icon"
             variant="ghost"
             onClick={() => voiceXhrRef.current?.abort()}
-            aria-label="cancel voice upload"
+            aria-label="Cancel voice upload"
           >
             <X className="h-3.5 w-3.5" />
           </Button>
@@ -2321,8 +2321,8 @@ export function Composer({
             {holdEndsAt != null
               ? `sending in ${holdRemainingSeconds} second${holdRemainingSeconds === 1 ? "" : "s"}.`
               : editingHeld
-                ? "holding this message until you finish editing."
-                : "holding the message until you finish typing."}
+                ? "Holding this message until you finish editing."
+                : "Holding the message until you finish typing."}
           </span>
           <div className="flex shrink-0 items-center gap-4">
             {holdEndsAt != null && (
@@ -2379,8 +2379,8 @@ export function Composer({
         <button
           type="button"
           onClick={() => fileInputRef.current?.click()}
-          title="attach file"
-          aria-label="attach file"
+          title="Attach file"
+          aria-label="Attach file"
           disabled={busy || isEditing}
           className="flex h-11 w-11 shrink-0 items-center justify-center border border-input text-foreground transition-colors hover:bg-accent disabled:opacity-50"
         >
@@ -2454,7 +2454,7 @@ export function Composer({
                 setMentionQuery(null);
               }
             }}
-            placeholder={isEditing ? "edit message…" : "message…"}
+            placeholder={isEditing ? "Edit message…" : "Message…"}
             rows={MIN_ROWS}
             className={cn(
               "relative z-10 w-full resize-none bg-transparent px-3 py-2.5 text-sm outline-none placeholder:text-muted-foreground",
@@ -2474,7 +2474,7 @@ export function Composer({
               if (items && items.length > 0) {
                 e.preventDefault();
                 if (isEditing) {
-                  toast.message("finish editing before adding attachments.");
+                  toast.message("Finish editing before adding attachments.");
                   return;
                 }
                 attachFiles(items);
@@ -2625,7 +2625,7 @@ export function Composer({
             type="button"
             onClick={() => {
               if (pendingVoice) {
-                toast.message("send or discard the saved voice note first");
+                toast.message("Send or discard the saved voice note first");
                 return;
               }
               api.activity(roomId, "recording", true).catch(() => undefined);
@@ -2639,7 +2639,7 @@ export function Composer({
                 if (error instanceof DOMException && error.name === "AbortError") return;
                 toast.error(
                   error instanceof DOMException && error.name === "NotAllowedError"
-                    ? "microphone permission denied"
+                    ? "Microphone permission denied"
                     : error instanceof Error
                       ? error.message
                       : "couldn't start recorder",
@@ -2654,10 +2654,10 @@ export function Composer({
             }
             title={
               voiceSession.phase === "idle"
-                ? "record voice message"
-                : "a voice note is already being recorded"
+                ? "Record voice message"
+                : "A voice note is already being recorded"
             }
-            aria-label="record voice message"
+            aria-label="Record voice message"
             className="flex h-11 w-11 shrink-0 items-center justify-center border border-input text-foreground transition-colors hover:bg-accent disabled:opacity-50"
           >
             <Microphone />
@@ -2673,8 +2673,8 @@ export function Composer({
               anyUploading ||
               (isEditing && editingEvent?.type === "m.text" && !text.trim())
             }
-            aria-label={isEditing ? "save edit" : "send"}
-            className="flex h-11 w-11 shrink-0 items-center justify-center border border-input bg-primary text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-50"
+            aria-label={isEditing ? "Save edit" : "Send"}
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-0 bg-primary text-primary-foreground transition-opacity hover:bg-primary/90 disabled:opacity-50"
           >
             {busy || editSaving || anyUploading ? (
               <CircleNotch className="animate-spin" />
@@ -2687,8 +2687,8 @@ export function Composer({
           <PopoverTrigger asChild>
             <button
               type="button"
-              title="add GIF"
-              aria-label="add GIF"
+              title="Add GIF"
+              aria-label="Add GIF"
               disabled={sendDisabled || busy || isEditing}
               className="flex h-11 w-11 shrink-0 items-center justify-center border border-input bg-transparent text-foreground transition-opacity hover:opacity-70 disabled:opacity-50"
             >

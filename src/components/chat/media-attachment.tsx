@@ -230,7 +230,7 @@ export function MediaAttachment({
   const aspectFrom = (fallback: string) =>
     knownW && knownH && knownW > 0 && knownH > 0 ? `${knownW} / ${knownH}` : fallback;
 
-  if (failed) return <span className="text-xs text-destructive">attachment unavailable</span>;
+  if (failed) return <span className="text-xs text-destructive">Attachment unavailable</span>;
 
   // §6.1 — Branch on the server's moderation/processing status *before* trying
   // to render. An AV-flagged ("infected") or transcode-failed ("failed")
@@ -241,7 +241,7 @@ export function MediaAttachment({
     return (
       <div className="inline-flex items-center gap-2 border border-destructive/40 bg-destructive/5 px-3 py-2 text-xs text-destructive">
         <ShieldWarning className="h-4 w-4 shrink-0" weight="fill" />
-        <span>attachment blocked - failed a safety scan</span>
+        <span>Attachment blocked - failed a safety scan</span>
       </div>
     );
   }
@@ -249,7 +249,7 @@ export function MediaAttachment({
     return (
       <div className="inline-flex items-center gap-2 border border-destructive/40 bg-card px-3 py-2 text-xs text-destructive">
         <WarningCircle className="h-4 w-4 shrink-0" weight="fill" />
-        <span>attachment failed to process</span>
+        <span>Attachment failed to process</span>
       </div>
     );
   }
@@ -273,7 +273,7 @@ export function MediaAttachment({
           />
           <span className="inline-flex items-center gap-1 label-mono text-[10px] text-muted-foreground">
             {pollExhausted ? (
-              <>generation is taking longer than usual…</>
+              <>Generation is taking longer than usual…</>
             ) : (
               <>
                 <CircleNotch className="h-3 w-3 animate-spin" /> generating audio…
@@ -342,7 +342,7 @@ export function MediaAttachment({
             onKeyDown={(e) => {
               if (e.key === "Enter" || e.key === " ") setPreviewOpen(true);
             }}
-            aria-label="preview image"
+            aria-label="Preview image"
             className="group relative w-72 max-w-full cursor-pointer overflow-hidden bg-card"
             style={{ aspectRatio: imgAspect }}
           >
@@ -404,7 +404,7 @@ export function MediaAttachment({
           <button
             type="button"
             onClick={() => setPreviewOpen(true)}
-            aria-label="open video player"
+            aria-label="Open video player"
             className="absolute inset-0 cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white"
           >
             <span className="pointer-events-none absolute left-1/2 top-1/2 grid size-12 -translate-x-1/2 -translate-y-1/2 place-items-center border border-white/80 bg-black/70 text-white">
@@ -507,7 +507,7 @@ function DownloadOverlay({ onClick }: { onClick: () => void }) {
         event.stopPropagation();
         onClick();
       }}
-      aria-label="download"
+      aria-label="Download"
       className={cn(
         "absolute right-1.5 top-1.5 inline-flex h-7 w-7 items-center justify-center border",
         "bg-background/80 text-foreground opacity-0 backdrop-blur-sm transition-opacity",

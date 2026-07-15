@@ -11,9 +11,10 @@ like a marketer or an error dialog from 2009, rewrite it.
 
 ## The rules
 
-1. **lowercase.** ui copy, buttons, labels, empty states, toasts — all lowercase.
-   proper nouns and a person's display name keep their own casing. acronyms stay
-   uppercase (`QR`, `OTP`, `WS`, `ID`).
+1. **Sentence case.** UI copy, buttons, labels, empty states, toasts — normal
+   sentence case (capitalize the first letter). Proper nouns and a person's
+   display name keep their own casing. Acronyms stay uppercase (`QR`, `OTP`,
+   `WS`, `ID`).
 
 2. **no exclamation marks.** ever. enthusiasm comes from precision and rhythm,
    not punctuation. `link copied` — not `link copied!`.

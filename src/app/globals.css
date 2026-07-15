@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "video.js/dist/video-js.css";
+@import "sileo/styles.css";
 
 /* Video.js keeps its battle-tested playback UI while these overrides bring it
    into Interface's square, high-contrast visual system. */
@@ -7,7 +8,7 @@
 .silicon-video-player .vjs-tech {
   width: 100%;
   height: 100%;
-  font-family: var(--font-tiktok-sans), sans-serif;
+  font-family: var(--font-geist-sans), sans-serif;
 }
 
 .silicon-video-player .video-js {
@@ -75,20 +76,17 @@
 
 /* ===========================================================================
    SILICON INTERFACE — DESIGN SYSTEM
-   Single source of truth for all design tokens. Aesthetic: siliconfriendly —
-   warm beige canvas, near-black ink, JetBrains Mono throughout, sharp corners
-   (0 radius). High-contrast, minimal, terminal-like. Sections are layered with
-   distinct surface tints + soft warm shadows so the UI reads with depth, while
-   hairline borders still define edges.
+   Single source of truth for all design tokens. Warm cream canvas, geometric
+   sans, soft radius, blue CTA accent (#1F5CB1). Surfaces layer as page →
+   sidebar → card with faint borders; ink stays near-black for body copy.
    Reference these via Tailwind utilities (bg-background, text-foreground, …)
    or var(--token); never hardcode hex values in components.
    =========================================================================== */
 
 @theme inline {
-  /* TikTok Sans is the default (workhorse) face; JetBrains Mono is reserved
-     for the mono utility — used selectively for the brand wordmark, KPI
-     numbers, IDs, code, and the .label-mono treatment. */
-  --font-sans: var(--font-tiktok-sans);
+  /* Geist Sans is the workhorse (body, headings, UI chrome). JetBrains Mono
+     stays for IDs, code, KPIs, and .label-mono. */
+  --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-jetbrains);
 
   /* color tokens → Tailwind color utilities */
@@ -110,96 +108,116 @@
   --color-destructive-foreground: var(--destructive-foreground);
   --color-success: var(--success);
   --color-warning: var(--warning);
+  --color-blue: var(--blue);
+  --color-blue-soft: var(--blue-soft);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-bubble-received: var(--bubble-received);
+  --color-bubble-sent: var(--bubble-sent);
+  --color-bubble-sent-foreground: var(--bubble-sent-foreground);
+  --color-nav-active: var(--nav-active);
   /* distinct section surfaces — used to give the layout depth */
   --color-sidebar: var(--sidebar);
   --color-elevated: var(--elevated);
 
-  /* sharp corners everywhere — every rounded-* utility resolves to a square */
-  --radius-sm: 0px;
-  --radius-md: 0px;
-  --radius-lg: 0px;
-  --radius-xl: 0px;
-  --radius-2xl: 0px;
+  /* Concentric corners — inner radius = outer − padding (floored at 0).
+     Pair outer `rounded-lg` with p-1→rounded-md, p-2→rounded-sm, p-4→rounded-none. */
+  --radius-sm: var(--radius-inset-2);
+  --radius-md: var(--radius-inset-1);
+  --radius-lg: var(--radius-outer);
+  --radius-xl: calc(var(--radius-outer) + 4px);
+  --radius-2xl: calc(var(--radius-outer) + 8px);
 
-  /* Depth — subtle, warm-tinted elevation. Shadows are cast in a warm brown
-     (not pure black) so they sit naturally on the beige canvas. Kept soft so
-     the interface gains layering without losing its minimal, flat character. */
-  --shadow-2xs: 0 1px 1px rgba(60, 50, 36, 0.05);
-  --shadow-xs: 0 1px 2px rgba(60, 50, 36, 0.06);
-  --shadow-sm: 0 1px 2px rgba(60, 50, 36, 0.06), 0 2px 4px rgba(60, 50, 36, 0.05);
-  --shadow: 0 2px 4px rgba(60, 50, 36, 0.07), 0 6px 12px rgba(60, 50, 36, 0.05);
-  --shadow-md: 0 4px 8px rgba(60, 50, 36, 0.08), 0 10px 20px rgba(60, 50, 36, 0.06);
-  --shadow-lg: 0 8px 16px rgba(60, 50, 36, 0.1), 0 18px 36px rgba(60, 50, 36, 0.08);
-  --shadow-xl: 0 16px 32px rgba(60, 50, 36, 0.12), 0 28px 56px rgba(60, 50, 36, 0.1);
-  --shadow-2xl: 0 24px 56px rgba(60, 50, 36, 0.18);
+  /* Depth — subtle, warm-tinted elevation on the cream canvas. */
+  --shadow-2xs: 0 1px 1px rgba(60, 50, 36, 0.04);
+  --shadow-xs: 0 1px 2px rgba(60, 50, 36, 0.05);
+  --shadow-sm: 0 1px 2px rgba(60, 50, 36, 0.05), 0 2px 4px rgba(60, 50, 36, 0.04);
+  --shadow: 0 2px 4px rgba(60, 50, 36, 0.06), 0 6px 12px rgba(60, 50, 36, 0.04);
+  --shadow-md: 0 4px 8px rgba(60, 50, 36, 0.07), 0 10px 20px rgba(60, 50, 36, 0.05);
+  --shadow-lg: 0 8px 16px rgba(60, 50, 36, 0.08), 0 18px 36px rgba(60, 50, 36, 0.06);
+  --shadow-xl: 0 16px 32px rgba(60, 50, 36, 0.1), 0 28px 56px rgba(60, 50, 36, 0.08);
+  --shadow-2xl: 0 24px 56px rgba(60, 50, 36, 0.14);
 }
 
 :root {
   /* --- canvas & ink --- */
-  --background:           #ede8e0; /* warm beige canvas */
-  --foreground:           #1a1a1a; /* near-black ink */
+  --background:           #fffdf9; /* warm off-white main canvas */
+  --foreground:           #1e1e1c; /* near-black */
 
-  /* --- surfaces (flat: same family as canvas, separated by borders) --- */
-  --card:                 #ede8e0;
-  --card-foreground:      #1a1a1a;
-  --popover:              #ede8e0;
-  --popover-foreground:   #1a1a1a;
+  /* --- surfaces --- */
+  --card:                 #f7f4ec;
+  --card-foreground:      #1e1e1c;
+  --popover:              #f7f4ec;
+  --popover-foreground:   #1e1e1c;
 
-  /* --- accent = ink (monochrome) --- */
-  --primary:              #1a1a1a;
-  --primary-foreground:   #ede8e0;
+  /* --- primary CTA = brand blue (New+, send, default Button, focus) --- */
+  --primary:              #1f5cb1;
+  --primary-foreground:   #faf9f2;
 
   /* --- subtle washes --- */
-  --secondary:            #e3ddd2; /* darker beige — bubbles, chips */
-  --secondary-foreground: #1a1a1a;
-  --muted:                #e3ddd2;
-  /* Darkened from #666 (~4.7:1) to a warm-tinted near-charcoal for AA at small
-     sizes — the 10–11px mono labels need ≥4.5:1. #5d5953 ≈ 5.7:1 on the beige
-     canvas and keeps a faint warmth so it doesn't read as cold gray. */
-  --muted-foreground:     #5d5953;
-  --accent:               #e5e0d7; /* hover wash */
-  --accent-foreground:    #1a1a1a;
-  /* received-message bubble — a notch lighter than the canvas so messages
-     from the other party lift visibly without breaking the warm-beige feel. */
-  --bubble-received:      #f4f0e7;
+  --secondary:            #efebe2;
+  --secondary-foreground: #1e1e1c;
+  --muted:                #efebe2;
+  --muted-foreground:     #6e6b63;
+  --accent:               #e7e3d9; /* hover / active wash */
+  --accent-foreground:    #1e1e1c;
+  --nav-active:           #e7e3d9; /* active filter / nav pill */
+  --bubble-received:      #f4f1e9;
+  /* Sent bubbles stay ink so blue is reserved for CTAs, not every message. */
+  --bubble-sent:          #1e1e1c;
+  --bubble-sent-foreground: #faf9f2;
 
-  /* --- section surfaces (depth) --- */
-  /* sidebar reads as a slightly recessed panel; elevated is for raised
-     surfaces (composer, popovers, cards) that sit above the canvas. */
-  --sidebar:              #f5f0e7; /* sidebar + navbar surface */
-  --elevated:             #f4f0e8; /* raised surfaces — lighter than canvas */
+  /* --- section surfaces --- */
+  --sidebar:              #f6f4eb;
+  --elevated:             #f7f4ec;
 
   /* --- semantic --- */
-  /* Darkened for AA as text on the beige canvas (old values ~3:1 failed).
-     #9a3f3f ≈ 5.5:1 on bg and 5.5:1 for cream text on the button fill;
-     #2d6b41 ≈ 5.2:1 on bg — both still warm/muted, not garish. */
-  --destructive:          #9a3f3f; /* muted red — AA as text */
-  --destructive-foreground: #ede8e0;
-  --success:              #2d6b41; /* verified green — AA as text */
-  --warning:              #c9b99a; /* tan */
+  --destructive:          #9a3f3f;
+  --destructive-foreground: #faf9f2;
+  --success:              #3e9e5c; /* keep green for success only */
+  --warning:              #c9b99a;
+  /* Brand blue aliases — same as primary; charts / soft chrome */
+  --blue:                 #1f5cb1;
+  --blue-soft:            #6b95d0;
 
   /* --- lines & focus --- */
-  --border:               #d4cfc7; /* beige hairline */
-  --input:                #d4cfc7;
-  --ring:                 #1a1a1a;
+  --border:               #e7e3d8;
+  --input:                #e7e3d8;
+  --ring:                 #1f5cb1;
 
   /* --- scrollbars --- */
-  /* Warm taupes keep the control visible without introducing a near-black
-     stripe into the otherwise soft beige surfaces. Interaction states step
-     toward the existing warm charcoal used for muted copy. */
-  --scrollbar-track:        #e3ddd2;
-  --scrollbar-thumb:        #a59c90;
-  --scrollbar-thumb-hover:  #7f776d;
-  --scrollbar-thumb-active: #5d5953;
+  --scrollbar-track:        #efebe2;
+  --scrollbar-thumb:        #b5afa3;
+  --scrollbar-thumb-hover:  #8a857c;
+  --scrollbar-thumb-active: #6e6b63;
 
   /* --- terminal (inverted blocks: code, KPI emphasis) --- */
-  --terminal-bg:          #1a1a1a;
-  --terminal-fg:          #ede8e0;
-  --terminal-accent:      #c9b99a;
+  --terminal-bg:          #1e1e1c;
+  --terminal-fg:          #faf9f2;
+  --terminal-accent:      #6b95d0;
+
+  /* --- corners (concentric nesting: inner = outer − padding) --- */
+  --radius-outer:           12px;
+  --radius-pad-1:           4px;  /* pair with p-1 */
+  --radius-pad-2:           8px;  /* pair with p-2 */
+  --radius-pad-3:           12px; /* pair with p-3 */
+  --radius-pad-4:           16px; /* pair with p-4 */
+  --radius-pad-6:           24px; /* pair with p-6 */
+  --radius-inset-1:         max(0px, calc(var(--radius-outer) - var(--radius-pad-1)));
+  --radius-inset-2:         max(0px, calc(var(--radius-outer) - var(--radius-pad-2)));
+  --radius-inset-3:         max(0px, calc(var(--radius-outer) - var(--radius-pad-3)));
+  --radius-inset-4:         max(0px, calc(var(--radius-outer) - var(--radius-pad-4)));
+  --radius-inset-6:         max(0px, calc(var(--radius-outer) - var(--radius-pad-6)));
+
+  /* Sileo toast — brand semantic colors + sentence case titles */
+  --sileo-state-success:    var(--success);
+  --sileo-state-error:      var(--destructive);
+  --sileo-state-warning:    var(--warning);
+  --sileo-state-info:       var(--blue);
+  --sileo-state-action:     var(--primary);
+  --sileo-state-loading:    var(--muted-foreground);
+  --sileo-width:            22rem;
 }
 
 * {
@@ -220,7 +238,7 @@
 *::-webkit-scrollbar-thumb {
   min-height: 36px;
   border: 0;
-  border-radius: 0;
+  border-radius: 999px;
   background: var(--scrollbar-thumb);
   background-clip: border-box;
 }
@@ -252,10 +270,11 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-  /* Tight tracking on TikTok Sans, app-wide. Elements that want a different
-     feel (mono, uppercase labels) set their own letter-spacing. */
-  letter-spacing: -0.02em;
-  font-feature-settings: "calt" 1;
+  /* Slight negative tracking suits Geist / geometric sans; mono + uppercase
+     labels set their own letter-spacing. */
+  letter-spacing: -0.011em;
+  font-feature-settings: "ss01" 1, "cv11" 1;
+  font-weight: 400;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   -webkit-user-select: text;
@@ -288,14 +307,12 @@ textarea,
   color: var(--primary-foreground);
 }
 
-/* Sent (ink) bubbles: the default highlight above is also ink, so a selection
-   disappears into the bubble. Reverse it — cream highlight, ink text — so the
-   selection is clearly visible. Unlayered + a class, so it beats the global
-   ::selection rule above on specificity (and applies to nested markdown too). */
+/* Sent (ink) bubbles: default ::selection is green-on-cream; reverse on ink
+   bubbles so the highlight stays visible. */
 .bubble-sent::selection,
 .bubble-sent *::selection {
-  background: var(--primary-foreground);
-  color: var(--primary);
+  background: var(--bubble-sent-foreground);
+  color: var(--bubble-sent);
 }
 
 /* Keep HDR user/media images from glowing brighter than the interface. */
@@ -343,32 +360,21 @@ summary,
   cursor: pointer;
 }
 
-/* Sonner toast close button — move from top-left to right-center and strip
-   the default chip styling so it reads as a plain × icon. Sonner sets
-   `position`, `top`, and `left` inline, so we have to !important-override
-   them. */
-[data-sonner-toast] [data-close-button] {
-  left: auto !important;
-  right: 12px !important;
-  top: 50% !important;
-  transform: translateY(-50%) !important;
-  width: 20px !important;
-  height: 20px !important;
-  border: none !important;
-  background: transparent !important;
-  color: var(--muted-foreground) !important;
-  opacity: 0.55;
-  transition: opacity 0.15s ease;
+/* Sileo — keep Interface sentence case on toast titles. */
+[data-sileo-title] {
+  text-transform: none;
+  font-family: var(--font-sans), system-ui, sans-serif;
 }
-[data-sonner-toast] [data-close-button]:hover {
-  opacity: 1;
-  background: transparent !important;
-  color: var(--foreground) !important;
+
+[data-sileo-description] {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  color: var(--muted-foreground);
 }
-/* The toast itself needs right padding so its body text doesn't run under
-   the close button. */
-[data-sonner-toast] {
-  padding-right: 40px !important;
+
+[data-sileo-button] {
+  border-radius: var(--radius-inset-1);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  text-transform: none;
 }
 
 /* subtle dotted texture for full-page canvases (landing, auth) */
@@ -470,7 +476,8 @@ summary,
   text-overflow: clip;
   font-family: var(--font-mono), ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   font-size: 11px;
-  letter-spacing: 0.13em;
+  font-weight: 700;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--muted-foreground);
 }
@@ -568,8 +575,76 @@ summary,
    character regardless of the default body face. */
 .label-mono {
   font-family: var(--font-mono), ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  font-size: 11px;
-  letter-spacing: 0.18em;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--muted-foreground);
+}
+
+/* Default mono utilities — bold, tight tracking for IDs / KPIs / codes. */
+.font-mono {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* ---------------------------------------------------------------------------
+   Concentric surfaces — outer shell + padded inset children.
+   Formula: inner radius = max(0, outer − padding). Apply matching pad-* on
+   the shell and surface-inset on direct nested bordered/filled children.
+   --------------------------------------------------------------------------- */
+@layer components {
+  .surface {
+    border-radius: var(--radius-outer);
+    --surface-r: var(--radius-outer);
+  }
+
+  .surface-pad-1 {
+    padding: var(--radius-pad-1);
+    --surface-pad: var(--radius-pad-1);
+  }
+  .surface-pad-2 {
+    padding: var(--radius-pad-2);
+    --surface-pad: var(--radius-pad-2);
+  }
+  .surface-pad-3 {
+    padding: var(--radius-pad-3);
+    --surface-pad: var(--radius-pad-3);
+  }
+  .surface-pad-4 {
+    padding: var(--radius-pad-4);
+    --surface-pad: var(--radius-pad-4);
+  }
+  .surface-pad-6 {
+    padding: var(--radius-pad-6);
+    --surface-pad: var(--radius-pad-6);
+  }
+
+  .surface-inset {
+    border-radius: max(
+      0px,
+      calc(var(--surface-r, var(--radius-outer)) - var(--surface-pad, 0px))
+    );
+  }
+
+  .surface-pad-1 > .surface-inset,
+  .surface-pad-1 > [data-surface-inset] {
+    border-radius: var(--radius-inset-1);
+  }
+  .surface-pad-2 > .surface-inset,
+  .surface-pad-2 > [data-surface-inset] {
+    border-radius: var(--radius-inset-2);
+  }
+  .surface-pad-3 > .surface-inset,
+  .surface-pad-3 > [data-surface-inset] {
+    border-radius: var(--radius-inset-3);
+  }
+  .surface-pad-4 > .surface-inset,
+  .surface-pad-4 > [data-surface-inset] {
+    border-radius: var(--radius-inset-4);
+  }
+  .surface-pad-6 > .surface-inset,
+  .surface-pad-6 > [data-surface-inset] {
+    border-radius: var(--radius-inset-6);
+  }
 }

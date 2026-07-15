@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { CircleNotch } from "@phosphor-icons/react/dist/ssr";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 
 import {
   Dialog,
@@ -400,7 +400,7 @@ export function AnnotationStudio({
       setConfirmClose(false);
       clearRenderedMedia();
       onOpenChange(false);
-      toast.success("annotations attached to chat");
+      toast.success("Annotations attached to chat");
     } catch (e) {
       toast.error(e instanceof ApiError ? e.message : "couldn't attach annotations");
     } finally {

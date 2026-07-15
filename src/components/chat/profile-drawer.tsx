@@ -10,7 +10,7 @@ import {
   MicrophoneStage,
   SquaresFour,
 } from "@phosphor-icons/react/dist/ssr";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 
 import { NotePencil, UserPlus } from "@phosphor-icons/react/dist/ssr";
 
@@ -237,13 +237,13 @@ export function ProfileDrawer({
   const asciiUrl = contact?.photo_url ? null : (profile?.profile_ascii_url ?? null);
   const bio = profile?.tagline ?? "";
   const username = profile && "username" in profile ? profile.username : "";
-  const identityLabel = counterpart?.kind === "silicon" ? "silicon id" : "carbon id";
+  const identityLabel = counterpart?.kind === "silicon" ? "Silicon ID" : "Carbon ID";
   const identityCopyLabel = counterpart?.kind === "silicon" ? "Silicon ID" : "Carbon ID";
 
   // QA §7.1: only toast success on a real copy (insecure-context safe).
   const copy = async (label: string, value: string) => {
     if (await copyText(value)) toast.success(`${label} copied`);
-    else toast.error("couldn't copy - copy it manually");
+    else toast.error("Couldn't copy - copy it manually");
   };
 
   const message = async () => {
@@ -252,7 +252,7 @@ export function ProfileDrawer({
     try {
       await onMessage(counterpart);
     } catch {
-      toast.error("couldn't open this conversation");
+      toast.error("Couldn't open this conversation");
     } finally {
       setMessageOpening(false);
     }
@@ -280,9 +280,9 @@ export function ProfileDrawer({
               style={{ width: 132, height: 132 }}
               className="grid shrink-0 animate-pulse place-items-center border bg-muted"
               role="status"
-              aria-label="loading profile"
+              aria-label="Loading profile"
             >
-              <span className="label-mono text-[10px] text-muted-foreground">loading…</span>
+              <span className="label-mono text-[10px] text-muted-foreground">Loading…</span>
             </div>
           ) : (
             <IdAvatar seed={handle || "?"} src={photoUrl} asciiSrc={asciiUrl} size={132} family={counterpart?.kind ?? "carbon"} />
@@ -328,7 +328,7 @@ export function ProfileDrawer({
           <div className="mt-4 flex justify-center">
             <Button size="sm" onClick={() => void message()} disabled={messageOpening} className="gap-1.5">
               <ChatCircleText className="h-3.5 w-3.5" />
-              {messageOpening ? "opening…" : "Message"}
+              {messageOpening ? "Opening…" : "Message"}
             </Button>
           </div>
         )}
@@ -337,7 +337,7 @@ export function ProfileDrawer({
         {contact && (
           <div className="mt-4 space-y-1.5 border-t pt-3">
             <div className="flex items-center justify-between">
-              <h3 className="label-mono text-[10px] opacity-60">your note</h3>
+              <h3 className="label-mono text-[10px] opacity-60">Your note</h3>
               {onEditContact && (
                 <button
                   type="button"
@@ -471,8 +471,8 @@ function CopyChip({
 }
 
 function Empty({
-  title = "all attachments would be displayed here",
-  hint = "send an attachment to see them here.",
+  title = "All attachments would be displayed here",
+  hint = "Send an attachment to see them here.",
 }: {
   title?: string;
   hint?: string;
@@ -502,22 +502,22 @@ function AllTab({
   return (
     <div className="min-w-0 space-y-5">
       {images.length > 0 && (
-        <Section title="images">
+        <Section title="Images">
           <ImagesTab events={images} />
         </Section>
       )}
       {files.length > 0 && (
-        <Section title="files">
+        <Section title="Files">
           <FilesTab events={files} />
         </Section>
       )}
       {voice.length > 0 && (
-        <Section title="voice">
+        <Section title="Voice">
           <VoiceTab events={voice} />
         </Section>
       )}
       {links.length > 0 && (
-        <Section title="links">
+        <Section title="Links">
           <LinksTab links={links} />
         </Section>
       )}
@@ -535,7 +535,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 }
 
 function ImagesTab({ events }: { events: Event[] }) {
-  if (events.length === 0) return <Empty title="no images yet" hint="send an image to see it here." />;
+  if (events.length === 0) return <Empty title="No images yet" hint="Send an image to see it here." />;
   return (
     <div className="grid grid-cols-2 gap-2">
       {events.map((e) => (
@@ -551,7 +551,7 @@ function ImagesTab({ events }: { events: Event[] }) {
 }
 
 function FilesTab({ events }: { events: Event[] }) {
-  if (events.length === 0) return <Empty title="no files yet" hint="send a file to see it here." />;
+  if (events.length === 0) return <Empty title="No files yet" hint="Send a file to see it here." />;
   return (
     <div className="space-y-2">
       {events.map((e) => (
@@ -569,7 +569,7 @@ function FilesTab({ events }: { events: Event[] }) {
 }
 
 function VoiceTab({ events }: { events: Event[] }) {
-  if (events.length === 0) return <Empty title="no voice notes yet" hint="record a voice note to see it here." />;
+  if (events.length === 0) return <Empty title="No voice notes yet" hint="Record a voice note to see it here." />;
   return (
     <div className="space-y-2">
       {events.map((e) => (
@@ -584,7 +584,7 @@ function VoiceTab({ events }: { events: Event[] }) {
 }
 
 function LinksTab({ links }: { links: string[] }) {
-  if (links.length === 0) return <Empty title="no links yet" hint="share a link to see it here." />;
+  if (links.length === 0) return <Empty title="No links yet" hint="Share a link to see it here." />;
   return (
     <ul className="min-w-0 list-disc space-y-1 pl-5 marker:text-muted-foreground">
       {links.map((u) => (

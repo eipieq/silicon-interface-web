@@ -33,7 +33,7 @@ const TabsTrigger = React.forwardRef<
       // list's bg-muted is only ~1.05:1 — so the old active tab was nearly
       // invisible. Use the on-brand inverted ink fill (primary bg / cream text)
       // for an unmistakable active indicator. Inactive tabs keep the muted text.
-      "inline-flex items-center justify-center whitespace-nowrap rounded px-3 py-1 text-sm font-medium transition-colors hover:text-foreground data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:hover:text-primary-foreground",
+      "inline-flex items-center justify-center whitespace-nowrap rounded-sm px-3 py-1 text-sm font-medium transition-colors hover:text-foreground data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:hover:text-primary-foreground",
       className,
     )}
     {...props}

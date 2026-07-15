@@ -44,10 +44,10 @@ export function KeymapCheatsheet() {
         className="w-full max-w-md border bg-card"
         onClick={(e) => e.stopPropagation()}
         role="dialog"
-        aria-label="keyboard shortcuts"
+        aria-label="Keyboard shortcuts"
       >
         <div className="flex items-center justify-between border-b px-4 py-2">
-          <span className="label-mono">keyboard shortcuts</span>
+          <span className="label-mono">Keyboard shortcuts</span>
           <kbd className="label-mono border px-1.5 py-0.5 text-[10px]">esc</kbd>
         </div>
         <table className="w-full font-mono text-xs">

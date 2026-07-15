@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useRouter } from "next/navigation";
 import { Clock, Eye, MagnifyingGlass, Microphone, WarningCircle, X } from "@phosphor-icons/react/dist/ssr";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 
 import { api, ApiError } from "@/lib/api";
 import { cn, dayLabel } from "@/lib/utils";
@@ -146,7 +146,7 @@ function replyPreviewOf(event: Event): string {
   if (event.type === "m.file") {
     return String(content.filename ?? content.caption ?? "attachment");
   }
-  if (event.type === "m.voice") return "voice note";
+  if (event.type === "m.voice") return "Voice note";
   if (event.type === "m.remote_browser") return "Silicon Browser link";
   if (event.type === "m.tts") return "audio";
   return event.type;
@@ -164,7 +164,7 @@ function outgoingPreviewText(payload: OptimisticPayload): string {
     case "m.file":
       return c.filename ? String(c.filename) : "attachment";
     case "m.voice":
-      return "voice note";
+      return "Voice note";
     case "m.tts":
       return "audio";
     case "m.remote_browser":
@@ -307,7 +307,7 @@ export function RoomView({
   );
   const recordingOriginName = recordingOrigin
     ? roomDisplay(recordingOrigin).name
-    : "the original chat";
+    : "The original chat";
   const showRecordingBanner =
     voiceSession.phase !== "idle" &&
     recordingRoomId !== null &&
@@ -378,7 +378,7 @@ export function RoomView({
       receiptTimerRef.current = null;
     }
   }, []);
-  // Show a "message sent"/"message read" receipt line, then after a beat fall
+  // Show a "Message sent"/"Message read" receipt line, then after a beat fall
   // through to the actual silicon work progress.
   const showReceipt = React.useCallback(
     (kind: "sent" | "read") => {
@@ -406,7 +406,7 @@ export function RoomView({
     [room.room_id, clearReceiptTimer],
   );
   // True while the composer is holding a silicon text (not yet sent) — shows
-  // "holding the message until you finish typing." in place of silicon progress.
+  // "Holding the message until you finish typing." in place of silicon progress.
   const [holdingMessage, setHoldingMessage] = React.useState(false);
   // The composer publishes its cancelQueued(clientId) here so deleting a held
   // message's bubble drops it from the send queue.
@@ -1214,7 +1214,7 @@ export function RoomView({
     try {
       const r = await api.takeBack(eventId, "manual", force);
       if (r && "detail" in r) toast.error(r.detail);
-      else toast.success("took back");
+      else toast.success("Took back");
     } catch (e) {
       toast.error(e instanceof ApiError ? e.message : String(e));
     }
@@ -1311,7 +1311,7 @@ export function RoomView({
         }
       }
       restoreFromEvent(ev, attachments);
-      toast.success("unsent");
+      toast.success("Unsent");
     } catch (e) {
       rollback();
       toast.error(e instanceof ApiError ? e.message : String(e));
@@ -1571,7 +1571,7 @@ export function RoomView({
       setReplyTo(loaded);
       return;
     }
-    const preview = draftReply.preview || "original message unavailable";
+    const preview = draftReply.preview || "Original message unavailable";
     restoredDraftReplyIdRef.current = draftReply.event_id;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- restoring persisted draft reply into RoomView state.
     setReplyTo({
@@ -1828,7 +1828,7 @@ export function RoomView({
         );
         if (!hadReal && !firstContactRef.current) {
           firstContactRef.current = true;
-          toast.success("> first contact established");
+          toast.success("> First contact established");
         }
         return [...prev, placeholder];
       });
@@ -1850,7 +1850,7 @@ export function RoomView({
       // first, then (on "enable") the real OS permission prompt. One-time.
       if (shouldPromptNotifications()) {
         markNotificationsAsked();
-        toast("get notified when a reply comes in?", {
+        toast("Get notified when a reply comes in?", {
           description: "we'll ping you even when this tab isn't focused.",
           duration: 10000,
           action: {
@@ -2157,7 +2157,7 @@ export function RoomView({
 
   const sendPreviewText = React.useCallback(
     async (body: string, options?: { replyToEventId?: string }) => {
-      if (readOnly) throw new Error("room is read-only");
+      if (readOnly) throw new Error("Room is read-only");
       const clientId = newClientId();
       const payload: OptimisticPayload = {
         type: "m.text",
@@ -2768,8 +2768,8 @@ export function RoomView({
   // The composer's "holding…" pre-send state — rendered in the Virtuoso footer.
   const holdingLabel =
     editingEvent?.event_id.startsWith("temp-")
-      ? "holding this message until you finish editing."
-      : "holding the message until you finish typing.";
+      ? "Holding this message until you finish editing."
+      : "Holding the message until you finish typing.";
   const holdingNode = holdingMessage ? (
     <div className="my-2 flex w-full items-center justify-start gap-2">
       <div className="w-7 shrink-0">
@@ -2827,7 +2827,7 @@ export function RoomView({
             setProfileOpen(true);
           }}
           className="flex min-w-0 flex-1 items-center gap-3 text-left transition-opacity hover:opacity-80"
-          title="view profile & attachments"
+          title="View profile & attachments"
         >
           <IdAvatar seed={headerSeed} src={headerPhoto} asciiSrc={headerAscii} size={36} family={peer?.kind ?? "carbon"} />
           <div className="min-w-0">
@@ -2853,7 +2853,7 @@ export function RoomView({
             size="sm"
             onClick={() => setSaveOpen(true)}
             className="shrink-0 gap-1.5 bg-primary text-primary-foreground hover:bg-primary/90"
-            title="save contact"
+            title="Save contact"
           >
             <UserPlus className="h-3.5 w-3.5" />
             Save Contact
@@ -2865,7 +2865,7 @@ export function RoomView({
             variant="outline"
             onClick={() => setSaveOpen(true)}
             className="shrink-0 gap-1.5 opacity-0 transition-opacity group-hover/header:opacity-100 focus-visible:opacity-100"
-            title="edit saved contact"
+            title="Edit saved contact"
           >
             <NotePencil className="h-3.5 w-3.5" />
             Edit
@@ -2877,8 +2877,8 @@ export function RoomView({
             size="icon"
             variant="ghost"
             onClick={() => setCronOpen(true)}
-            aria-label="view crons"
-            title="crons this silicon set for you"
+            aria-label="View crons"
+            title="Crons this silicon set for you"
           >
             <Clock />
           </Button>
@@ -2888,8 +2888,8 @@ export function RoomView({
             size="icon"
             variant="ghost"
             onClick={() => setSearch("")}
-            aria-label="search messages"
-            title="search messages"
+            aria-label="Search messages"
+            title="Search messages"
           >
             <MagnifyingGlass />
           </Button>
@@ -2952,7 +2952,7 @@ export function RoomView({
                   disabled={searchLoading}
                   className="label-mono text-[11px] text-muted-foreground underline-offset-2 hover:text-foreground hover:underline disabled:opacity-60"
                 >
-                  {searchLoading ? "searching…" : "more results"}
+                  {searchLoading ? "Searching…" : "More results"}
                 </button>
               </div>
             ) : null}
@@ -2976,16 +2976,16 @@ export function RoomView({
           </div>
         </ScrollArea>
       ) : loading && filteredEvents.length === 0 ? (
-        <div className="flex-1 px-6 py-4 text-sm text-muted-foreground">loading messages…</div>
+        <div className="flex-1 px-6 py-4 text-sm text-muted-foreground">Loading messages…</div>
       ) : filteredEvents.length === 0 ? (
         <div className="flex-1 px-6 py-4">
           {/* §2b — first-contact prompt with a one-click Say Hi. */}
           <div className="border bg-muted/40 p-6 text-sm text-muted-foreground">
             <div className="flex flex-col items-center gap-3 py-2 text-center">
-              <span>no messages yet - say hi.</span>
+              <span>No messages yet - say hi.</span>
               {!readOnly ? (
                 <Button size="sm" onClick={sayHi} disabled={sayingHi}>
-                  {sayingHi ? "saying hi…" : "Say Hi"}
+                  {sayingHi ? "Saying hi…" : "Say Hi"}
                 </Button>
               ) : null}
             </div>
@@ -3194,7 +3194,7 @@ function ProgressLine({
   staleMs?: number;
   onDismiss?: () => void;
 }) {
-  // Receipt phase: "message sent" / "message read" before the actual work
+  // Receipt phase: "Message sent" / "Message read" before the actual work
   // progress kicks in. Rendered with the same activity-line markup as the live
   // progress line (mono uppercase copy + the pixel core) so it shares the
   // "WORKING" styling and transitions seamlessly into real progress.
@@ -3209,7 +3209,7 @@ function ProgressLine({
           <span className="silicon-activity-line flex min-h-7 items-center text-sm">
             <span className="inline-flex min-w-0 max-w-full items-center gap-3 overflow-hidden">
               <span className="silicon-activity-copy">
-                {read ? "message read" : "message sent"}
+                {read ? "Message read" : "Message sent"}
               </span>
               <span className="silicon-activity-core" aria-hidden="true">
                 {Array.from({ length: 16 }, (_, i) => (
@@ -3518,13 +3518,13 @@ function SearchBar({
             onClose();
           }
         }}
-        placeholder="search messages"
+        placeholder="Search messages"
         className="h-9 w-full min-w-0 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
       />
       <button
         type="button"
         onClick={onClose}
-        aria-label="close search"
+        aria-label="Close search"
         className="text-muted-foreground hover:text-foreground"
       >
         <X className="h-3 w-3" />

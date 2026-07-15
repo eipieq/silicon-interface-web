@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { CircleNotch } from "@phosphor-icons/react/dist/ssr";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 
 import { CheckCircle } from "@phosphor-icons/react/dist/ssr";
 
@@ -102,7 +102,7 @@ function JoinPageInner() {
     wrap(async () => {
       const r = await api.inviteVerifyEmailStart(token, email.trim());
       if (r.verified) {
-        toast.success("email already verified");
+        toast.success("Email already verified");
         await accept();
         return;
       }
@@ -114,7 +114,7 @@ function JoinPageInner() {
   const verifyEmail = () =>
     wrap(async () => {
       await api.inviteVerifyEmailCheck(token, email.trim(), emailCode);
-      toast.success("email verified");
+      toast.success("Email verified");
       await accept();
     });
 
@@ -135,7 +135,7 @@ function JoinPageInner() {
             <p className="text-sm text-muted-foreground">{error}</p>
           </div>
           <Button asChild variant="outline" className="w-full">
-            <Link href="/chat">go to your chats</Link>
+            <Link href="/chat">Go to your chats</Link>
           </Button>
         </div>
       </main>
@@ -174,7 +174,7 @@ function JoinPageInner() {
             </span>
           </div>
 
-          <p className="label-mono mt-6 text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
+          <p className="label-mono mt-6 text-[11px] uppercase tracking-[0.06em] text-muted-foreground">
             you&apos;re invited
           </p>
           <h1 className="mt-2 text-2xl font-semibold tracking-tight">
@@ -225,7 +225,7 @@ function JoinPageInner() {
               {!emailSent ? (
                 <>
                   <div className="space-y-2">
-                    <Label htmlFor="wlemail">work email</Label>
+                    <Label htmlFor="wlemail">Work email</Label>
                     <Input
                       id="wlemail"
                       type="email"

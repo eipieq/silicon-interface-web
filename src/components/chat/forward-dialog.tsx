@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { MagnifyingGlass } from "@phosphor-icons/react/dist/ssr";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 
 import { api, ApiError } from "@/lib/api";
 import { roomDisplay } from "@/lib/peers";
@@ -164,7 +164,7 @@ export function ForwardDialog({ open, onOpenChange, event, events, rooms, source
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="search conversations"
+            placeholder="Search conversations"
             className="h-9 w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground"
           />
         </div>
@@ -212,7 +212,7 @@ export function ForwardDialog({ open, onOpenChange, event, events, rooms, source
           <textarea
             value={comment}
             onChange={(e) => setComment(e.target.value)}
-            placeholder="add a comment (optional)"
+            placeholder="Add a comment (optional)"
             maxLength={4000}
             rows={3}
             className="max-h-28 min-h-16 w-full resize-none bg-transparent text-sm outline-none placeholder:text-muted-foreground"

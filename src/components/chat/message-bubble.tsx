@@ -19,7 +19,7 @@ import {
   Trash,
   WarningCircle,
 } from "@phosphor-icons/react/dist/ssr";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 
 import { api } from "@/lib/api";
 import { getCachedMedia, setCachedMedia } from "@/lib/media-cache";
@@ -161,7 +161,7 @@ function AttachmentPin({
         href = (await api.mediaDetail(mediaId)).download_url ?? null;
         if (href) setUrl(href);
       } catch {
-        toast.error("couldn't open attachment");
+        toast.error("Couldn't open attachment");
         return;
       }
     }
@@ -538,7 +538,7 @@ export function MessageBubble({
             !inSelect && "select-text",
             // Lone emoji and GIFs render bare: no bubble background, frame, or
             // padding around the visual itself.
-            soloEmoji || bareGif ? "py-0.5" : "p-3 text-sm shadow-sm",
+            soloEmoji || bareGif ? "py-0.5" : "rounded-2xl p-3 text-sm shadow-sm",
             copyFlash && "copy-flash",
             // Selected bubbles get a highlight ring in select-mode.
             selected && "ring-2 ring-primary",
@@ -548,11 +548,9 @@ export function MessageBubble({
                 ? "border bg-muted text-muted-foreground italic"
                 : isMine
                   // `bubble-sent` carries a dedicated ::selection rule in
-                  // globals.css — the global highlight is ink, which vanishes
-                  // into this ink bubble, so we reverse it to cream-on-ink there.
-                  // (A Tailwind `selection:` utility can't win against the
-                  // unlayered global ::selection rule, hence the explicit class.)
-                  ? "bubble-sent bg-primary text-primary-foreground"
+                  // globals.css — ink bubbles need cream-on-ink selection.
+                  // Blue `--primary` is reserved for CTAs, not sent fills.
+                  ? "bubble-sent bg-bubble-sent text-bubble-sent-foreground"
                   : "bg-bubble-received"),
           )}
         >
@@ -567,7 +565,7 @@ export function MessageBubble({
             />
           )}
           {redacted ? (
-            <span className="italic">message deleted</span>
+            <span className="italic">Message deleted</span>
           ) : (
             <Body
               event={event}
@@ -656,7 +654,7 @@ export function MessageBubble({
               ) : (
                 showTime && !showPausedHoldClock && <HoverTime iso={event.created_at} />
               )}
-              {eventShowsEdited(event) && <span>edited</span>}
+              {eventShowsEdited(event) && <span>Edited</span>}
               {(showTime || showPausedHoldClock || status === "failed") &&
                 isMine && status && !showHeldCountdown && (
                 status === "failed" && onRetry ? (
@@ -665,11 +663,11 @@ export function MessageBubble({
                   <button
                     type="button"
                     onClick={() => onRetry(event)}
-                    title="send failed — click to retry"
+                    title="Send failed — click to retry"
                     className="inline-flex items-center gap-1 text-destructive transition-colors hover:underline"
                   >
                     <Receipt status={status} />
-                    <span>retry</span>
+                    <span>Retry</span>
                   </button>
                 ) : (
                   <Receipt status={status} />
@@ -737,8 +735,8 @@ function BubbleActions({
     // fallback and only resolves true on a real copy.
     if (await copyText(textBody)) {
       onCopied?.(); // §4c — flash the bubble
-      toast.success("text copied");
-    } else toast.error("couldn't copy");
+      toast.success("Text copied");
+    } else toast.error("Couldn't copy");
   };
   // Media messages (voice/file/image/…) expose download here in the options
   // menu rather than inline next to the player.
@@ -757,7 +755,7 @@ function BubbleActions({
         attachmentUrl: r.attachment_url,
       });
     } catch {
-      toast.error("couldn't download");
+      toast.error("Couldn't download");
     }
   };
   // Keep the bar shown while ANY menu/popover spawned from it is open.
@@ -789,14 +787,14 @@ function BubbleActions({
       onDoubleClick={(e) => e.stopPropagation()}
     >
       {onReply && (
-        <ActionIconButton title="reply" onClick={() => onReply(event)}>
+        <ActionIconButton title="Reply" onClick={() => onReply(event)}>
           <ArrowBendUpLeft />
         </ActionIconButton>
       )}
       {onReact && (
         <Popover onOpenChange={onMenuOpenChange}>
           <PopoverTrigger asChild>
-            <ActionIconButton title="react">
+            <ActionIconButton title="React">
               <Smiley />
             </ActionIconButton>
           </PopoverTrigger>
@@ -832,7 +830,7 @@ function BubbleActions({
       )}
       <DropdownMenu open={moreOpen} onOpenChange={onMoreOpenChange}>
         <DropdownMenuTrigger asChild>
-          <ActionIconButton title="more options">
+          <ActionIconButton title="More options">
             <DotsThree />
           </ActionIconButton>
         </DropdownMenuTrigger>
@@ -908,9 +906,9 @@ function ForwardedFromChip({ handle, isMine }: { handle: string; isMine?: boolea
       className={cn(
         "flex items-center gap-1 border-l-2 pl-2 py-0.5 text-[10px]",
         // On the ink "mine" bubble the dark foreground color vanishes — flip to
-        // the cream primary-foreground so the chip stays legible.
+        // the cream bubble foreground so the chip stays legible.
         isMine
-          ? "border-primary-foreground/50 bg-primary-foreground/10 text-primary-foreground/90"
+          ? "border-bubble-sent-foreground/50 bg-bubble-sent-foreground/10 text-bubble-sent-foreground/90"
           : "border-foreground/40 bg-foreground/5 text-foreground/80",
       )}
     >
@@ -966,7 +964,7 @@ function StreamingPill({ body }: { body: string }) {
     return () => window.clearTimeout(t);
   }, [body]);
   if (idleBody === body) return null;
-  return <span className="text-primary">streaming…</span>;
+  return <span className="text-primary">Streaming…</span>;
 }
 
 // §4b — hovering the timestamp ("5 mins ago" / "2:07 PM") reveals the full
@@ -1163,7 +1161,7 @@ function ReplyPreviewButton({
       }}
       className={cn(
         "mb-1 block min-h-11 w-full border-l-2 border-current/40 py-1.5 pl-2 pr-2 text-left text-[11px] opacity-80 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 active:bg-muted/70 disabled:cursor-wait disabled:opacity-80",
-        isMine ? "hover:bg-primary-foreground/10" : "hover:bg-muted/50",
+        isMine ? "hover:bg-bubble-sent-foreground/10" : "hover:bg-muted/50",
       )}
     >
       <div className="font-medium">{replyToEvent ? sender : "reply"}</div>
@@ -1290,7 +1288,7 @@ function BodyContent({
               <MarkdownView
                 source={body}
                 compact
-                className={cn("min-w-0 max-w-full text-sm", isMine && "text-primary-foreground")}
+                className={cn("min-w-0 max-w-full text-sm", isMine && "text-bubble-sent-foreground")}
                 mentions={mentionTargets}
                 onMentionClick={onMentionClick}
                 mentionInverted={isMine}

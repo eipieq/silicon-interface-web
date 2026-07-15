@@ -100,7 +100,7 @@ export function CommandMenu({ rooms, isStaff }: { rooms: Room[]; isStaff?: boole
         className="w-full max-w-lg border bg-card"
         onClick={(e) => e.stopPropagation()}
         role="dialog"
-        aria-label="jump to"
+        aria-label="Jump to"
       >
         <div className="flex items-center gap-2 border-b px-3">
           <span className="font-mono text-xs text-muted-foreground">{">"}</span>
@@ -126,7 +126,7 @@ export function CommandMenu({ rooms, isStaff }: { rooms: Room[]; isStaff?: boole
                 setOpen(false);
               }
             }}
-            placeholder="jump to a room or person…"
+            placeholder="Jump to a room or person…"
             className="h-11 w-full min-w-0 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
           />
           <kbd className="label-mono shrink-0 border px-1.5 py-0.5 text-[10px]">esc</kbd>

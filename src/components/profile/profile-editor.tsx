@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { CircleNotch, ShareNetwork, UploadSimple } from "@phosphor-icons/react/dist/ssr";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 
 import { api, ApiError } from "@/lib/api";
 import { authStore } from "@/lib/auth";
@@ -115,7 +115,7 @@ export function ProfileEditor() {
       const c = await api.patchMe({ name: trimmedName, tagline, timezone: tz });
       setMe(c);
       authStore.setCarbon(c);
-      toast.success("profile saved");
+      toast.success("Profile saved");
     } catch (e) {
       toast.error(e instanceof ApiError ? e.message : String(e));
     } finally {
@@ -131,7 +131,7 @@ export function ProfileEditor() {
       const c = await api.patchMe({ profile_photo_key: "" });
       setMe(c);
       authStore.setCarbon(c);
-      toast.success("photo removed");
+      toast.success("Photo removed");
     } catch (e) {
       toast.error(e instanceof ApiError ? e.message : String(e));
     } finally {
@@ -145,7 +145,7 @@ export function ProfileEditor() {
     // empty type as png.
     const v = validateImageFile(file);
     if (!v.ok) {
-      toast.error(v.error ?? "unsupported image");
+      toast.error(v.error ?? "Unsupported image");
       if (fileRef.current) fileRef.current.value = "";
       return;
     }
@@ -170,7 +170,7 @@ export function ProfileEditor() {
       const c = await api.patchMe({ profile_photo_key: key });
       setMe(c);
       authStore.setCarbon(c);
-      toast.success("photo updated");
+      toast.success("Photo updated");
     } catch (e) {
       toast.error(e instanceof ApiError ? e.message : String(e));
     } finally {
@@ -183,7 +183,7 @@ export function ProfileEditor() {
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between">
-        <CardTitle className="text-base">profile</CardTitle>
+        <CardTitle className="text-base">Profile</CardTitle>
         <Button variant="outline" size="sm" onClick={() => setShareOpen(true)}>
           <ShareNetwork /> share
         </Button>
@@ -234,7 +234,7 @@ export function ProfileEditor() {
         </div>
 
         <div className="space-y-3">
-          <Label htmlFor="pname">name</Label>
+          <Label htmlFor="pname">Name</Label>
           <Input
             id="pname"
             value={name}
@@ -250,17 +250,17 @@ export function ProfileEditor() {
           )}
         </div>
         <div className="space-y-3">
-          <Label htmlFor="ptag">tagline</Label>
+          <Label htmlFor="ptag">Tagline</Label>
           <Input
             id="ptag"
             maxLength={160}
-            placeholder="a line about you"
+            placeholder="A line about you"
             value={tagline}
             onChange={(e) => setTagline(e.target.value)}
           />
         </div>
         <div className="space-y-3">
-          <Label htmlFor="ptz">timezone</Label>
+          <Label htmlFor="ptz">Timezone</Label>
           <TimezoneSelect value={tz} onChange={setTz} />
         </div>
 

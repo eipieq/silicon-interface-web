@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export default function DeleteAccountPage() {
   return (
     <main className="mx-auto w-full max-w-3xl px-6 pb-24 pt-10">
-      <p className="label-mono text-xs uppercase tracking-widest text-muted-foreground">
+      <p className="label-mono text-xs uppercase text-muted-foreground">
         your data
       </p>
       <h1 className="mt-2 text-4xl font-bold tracking-tight">Delete your account</h1>
